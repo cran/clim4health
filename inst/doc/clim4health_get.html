@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>clim4health get</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">clim4health get</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#load-the-package">0. Load the package</a></li>
+<li><a href="#c4h_get-arguments">1. c4h_get arguments</a></li>
+<li><a href="#c4h_get_help">2. c4h_get_help</a></li>
+<li><a href="#specifying-arguments-in-c4h_get">3. Specifying arguments in c4h_get()</a>
+<ul>
+<li><a href="#specifying-temporal-range">Specifying temporal range</a></li>
+<li><a href="#specifying-spatial-extent">Specifying spatial extent</a></li>
+<li><a href="#specifying-variables">Specifying variables</a></li>
+<li><a href="#specifying-the-file-path-and-name">Specifying the file path and name</a></li>
+</ul></li>
+<li><a href="#obtain-your-personal-access-token-pat">4. Obtain your Personal Access Token (PAT)</a></li>
+<li><a href="#example-downloads">5. Example downloads</a>
+<ul>
+<li><a href="#era5-land-data">5.1. ERA5-Land data</a></li>
+<li><a href="#hindcast-data">5.2. Hindcast data</a></li>
+<li><a href="#forecast-data">5.3. Forecast data</a></li>
+</ul></li>
+</ul>
+</div>
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p>This vignette provides an introduction to the <code>c4h_get()</code> function, used for downloading climate data from the Copernicus Climate Data Store (<a href="https://cds.climate.copernicus.eu/">CDS</a>). It also covers the helper function <code>c4h_get_help()</code>, which allows you to explore the available datasets and their required parameters before downloading.</p>
+</div>
+<div id="load-the-package" class="section level2">
+<h2>0. Load the package</h2>
+<p>First, let’s load the package.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="kw">library</span>(clim4health)</span></code></pre></div>
+</div>
+<div id="c4h_get-arguments" class="section level2">
+<h2>1. c4h_get arguments</h2>
+<p><code>c4h_get()</code> takes the following arguments:</p>
+<ol style="list-style-type: decimal">
+<li><code>pat</code>: a string containing your Personal Access Token for the CDS (details on how to obtain this below).</li>
+<li><code>dataset</code>: the name of the dataset you want to download. Available datasets can be found via <code>c4h_get_help()</code> or <code>c4h_get_help(&quot;datasets&quot;)</code>.</li>
+<li><code>product_type</code>: the name of the product type you want to download. Available variables can be found via <code>c4h_get_help(&quot;dataset&quot;, &quot;product_type&quot;)</code>. For example, if downloading monthly mean data, selecting <code>product_type = &quot;monthly_averaged_reanalysis&quot;</code> or <code>product_type = &quot;monthly_averaged_reanalysis_by_hour_of_day&quot;</code> tells the CDS API whether to download the full monthly mean, or the monthly mean of a specified hour (e.g. the monthly mean of temperature at 18:00).</li>
+<li><code>variable</code>: a string containing the long name of the variable to be downloaded.</li>
+<li><code>year</code>: a vector of years to download.</li>
+<li><code>month</code>: a vector of months to download. The default is all months (e.g. 1-12).</li>
+<li><code>day</code>: a vector of days to download. The default will download days 1-31 if the data is hourly or daily.</li>
+<li><code>time</code>: a vector of hours to download. The default will download hour 0 (midnight) if the data is hourly.</li>
+<li><code>bbox</code>: a vector of coordinates specifying the boundary box to download, in order <code>c(lat_max, lon_min, lat_min, lon_max)</code> (N, W, S, E).</li>
+<li><code>leadtime_month</code>: a vector of leadtimes to download for seasonal forecast data.</li>
+<li><code>originating_centre</code>: forecasting centre responsible for producing the hindcast/forecast data.</li>
+<li><code>system</code>: the forecast model system for a given originating centre.</li>
+<li><code>outname</code>: the file stem to save the file. It will be appended by the data year and month. The default is <code>&quot;cds&quot;</code>.</li>
+<li><code>outpath</code>: the path to save the file. The default is the current working directory.</li>
+</ol>
+<p>The key idea is to specify:</p>
+<ol style="list-style-type: decimal">
+<li>The data type and source</li>
+<li>The temporal range of the data</li>
+<li>The spatial extent: by specifying latitudes and longitudes</li>
+<li>The file path to save the data</li>
+</ol>
+</div>
+<div id="c4h_get_help" class="section level2">
+<h2>2. c4h_get_help</h2>
+<p>There are many types of climate data available on the CDS. To know what data is available to download from the CDS using <strong>clim4health</strong>, you can use the function <code>c4h_get_help()</code>. If the function is run without any input parameters, it will return the datasets that are currently available to download within <strong>clim4health</strong>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a><span class="kw">c4h_get_help</span>()</span></code></pre></div>
+<p>Once you have decided the type of data you wish to download, you can further explore the required parameters for that dataset by running <code>c4h_get_help()</code> with the dataset name as an input parameter. For example, to explore the parameters required to download reanalysis data from ERA5-Land, we would run:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true"></a><span class="kw">c4h_get_help</span>(<span class="dt">dataset =</span> <span class="st">&quot;reanalysis-era5-land&quot;</span>)</span></code></pre></div>
+<p>This tells us the required parameters to use in <code>c4h_get()</code> to download this particular dataset. We can explore options for some of these parameters using <code>c4h_get_help()</code> with the dataset name and parameter name as input parameters. For example, to explore the available variables for ERA5-Land, we would run:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true"></a><span class="kw">c4h_get_help</span>(<span class="dt">dataset =</span> <span class="st">&quot;reanalysis-era5-land&quot;</span>, <span class="dt">parameter =</span> <span class="st">&quot;variable&quot;</span>)</span></code></pre></div>
+</div>
+<div id="specifying-arguments-in-c4h_get" class="section level2">
+<h2>3. Specifying arguments in c4h_get()</h2>
+<p>Examples in this section of the vignette will fail if they are run because additional parameters need to be specified. They are purely for illustrative purposes to show how to specify key arguments in <code>c4h_get()</code>.</p>
+<div id="specifying-temporal-range" class="section level3">
+<h3>Specifying temporal range</h3>
+<p>There are multiple arguments to specify the time range you would like to download. Parameters <code>year</code>, <code>month</code>, <code>day</code>, and <code>time</code> take vector inputs to determine the years, months, days and times of day of interest. For example, to download hourly reanalysis data from 2011 to 2025 in February and March:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">dataset =</span> <span class="st">&quot;reanalysis-era5-land&quot;</span>, <span class="co"># data type</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a>        <span class="dt">year =</span> <span class="dv">2011</span><span class="op">:</span><span class="dv">2025</span>,                 <span class="co"># load multiple years</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a>        <span class="dt">month =</span> <span class="kw">c</span>(<span class="dv">2</span>,<span class="dv">3</span>),                   <span class="co"># load February and March</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a>        <span class="dt">time =</span> <span class="dv">0</span><span class="op">:</span><span class="dv">23</span>)                      <span class="co"># load all hours of the day</span></span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: In this case (for hourly reanalysis data from ERA5-Land), the default is to download data from midnight (<code>time = 0</code>). You could choose to download data at midday by selecting <code>time = 12</code>, or load data from all hours of the day by specifying <code>time = 0:23</code>. This can be useful to reduce the amount of data you have to process.</p>
+</blockquote>
+<p>Additionally, the argument <code>leadtime_month</code> specifies the forecast months to download if relevant. For example, to download leadtime months of February and March for a seasonal forecast initialised in February 2025, we would specify:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">dataset =</span> <span class="st">&quot;seasonal-monthly-single-levels&quot;</span>, <span class="co"># data type</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a>        <span class="dt">year =</span> <span class="kw">c</span>(<span class="dv">2025</span>),                             <span class="co"># year of initialisation</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a>        <span class="dt">month =</span> <span class="kw">c</span>(<span class="dv">2</span>),                               <span class="co"># month of initialisation</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true"></a>        <span class="dt">leadtime_month =</span> <span class="kw">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))                   <span class="co"># leadtime months</span></span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: There is no default of <code>leadtime_month</code>, so the user must specify the leadtime months they wish to download. Note that specifying a single value will download exactly one leadtime month, and not all leadtimes up to that month. For example, <code>leadtime_month = 3</code> downloads only the third leadtime, not leadtimes 1-3 (which could be specified using <code>leadtime_month = 1:3</code>).</p>
+</blockquote>
+</div>
+<div id="specifying-spatial-extent" class="section level3">
+<h3>Specifying spatial extent</h3>
+<p>You can explore how to specify the spatial extent (bounding box) for each dataset using <code>c4h_get_help()</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a><span class="kw">c4h_get_help</span>(<span class="st">&quot;reanalysis-era5-land&quot;</span>, <span class="st">&quot;bbox&quot;</span>)</span></code></pre></div>
+<p>We can select a box in latitude and longitude coordinates using the parameter <code>bbox</code> within <code>c4h_get()</code>. For example, to select latitudes between -4 and 4, and longitudes between -73, -70, we specify the box in order of its North, West, South, East boundaries.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">dataset =</span> <span class="st">&quot;reanalysis-era5-land&quot;</span>, <span class="co"># data type</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true"></a>        <span class="dt">bbox =</span> <span class="kw">c</span>(<span class="dv">4</span>, <span class="dv">-73</span>, <span class="dv">-4</span>, <span class="dv">-70</span>))        <span class="co"># bounding box in order N, W, S, E</span></span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: There is no default of <code>bbox</code>. The user must always specify the region they wish to download.</p>
+</blockquote>
+</div>
+<div id="specifying-variables" class="section level3">
+<h3>Specifying variables</h3>
+<p>You can check the available variables for a given dataset using <code>c4h_get_help(dataset = example_dataset, parameter = &quot;variable&quot;)</code>, as above. The variable is then specified in <code>c4h_get()</code> using the <code>variable</code> parameter. For example, to download temperature at 2m from ERA5-Land, the key parameters we would specify are:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">dataset =</span> <span class="st">&quot;reanalysis-era5-land&quot;</span>, <span class="co"># data type</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a>        <span class="dt">variable =</span> <span class="st">&quot;2m_temperature&quot;</span>)      <span class="co"># variable name</span></span></code></pre></div>
+</div>
+<div id="specifying-the-file-path-and-name" class="section level3">
+<h3>Specifying the file path and name</h3>
+<p>By default, <code>c4h_get()</code> will download data to your current working directory. However, you may wish to specify a different directory using <code>outpath</code>, and change the name of the file you are downloading. For example:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">dataset =</span> <span class="st">&quot;reanalysis-era5-land&quot;</span>,         <span class="co"># data type</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true"></a>        <span class="dt">variable =</span> <span class="st">&quot;2m_temperature&quot;</span>,              <span class="co"># variable name</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true"></a>        <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,                         <span class="co"># years to download</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true"></a>        <span class="dt">outpath =</span> <span class="st">&quot;/path/to/dir/&quot;</span>,                <span class="co"># directory to save data</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true"></a>        <span class="dt">outname =</span> <span class="st">&quot;era5land_t2m&quot;</span>)                 <span class="co"># file name stem</span></span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: It is recommended to save different datasets in different sub-folders, which will allow the <code>c4h_load</code> function to easily parse the relevant datasets. For example, you could have two folders called <code>/path/to/dir/reanalysis/</code> and <code>/path/to/dir/forecast/</code>.</p>
+</blockquote>
+<p>In the final name of the downloaded file, the parameter <code>outname</code> will be followed by the relevant year and month of the downloaded data. For example, in this case, our first output file would be stored as: <code>/path/to/dir/era5land_t2m_201001.nc</code>. When downloading data, <code>c4h_get()</code> will print the name of the file where the data is saved.</p>
+</div>
+</div>
+<div id="obtain-your-personal-access-token-pat" class="section level2">
+<h2>4. Obtain your Personal Access Token (PAT)</h2>
+<p>To download data from the CDS, you will need a (free) account with the ECMWF. If you don’t already have an ECMWF account, you can go to the <a href="https://www.ecmwf.int/">ECMWF page</a> and create a new account by clicking “<em>Log in</em>” in the top right corner of the webpage.</p>
+<p>With these credentials you can now log into the <a href="https://cds.climate.copernicus.eu/">CDS</a>.</p>
+<p>Click on your user icon (top right corner of the webpage). Under the “<a href="https://cds.climate.copernicus.eu/profile?tab=profile">Your profile</a>” tab, you can find your API key (PAT). Copy and paste to save it in your R session, as you will need it later when downloading the data.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true"></a>pat_api &lt;-<span class="st"> &quot;xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&quot;</span></span></code></pre></div>
+<p>To download the data in this tutorial, you will also need to accept additional licenses. Under the “<a href="https://cds.climate.copernicus.eu/profile?tab=licences">Licences</a>” tab in your profile, please check “Additional licence to use non European contributions” and “Licence to use Copernicus Products”. You can click on each of the licences to find out more information before accepting.</p>
+</div>
+<div id="example-downloads" class="section level2">
+<h2>5. Example downloads</h2>
+<p>Once you know your PAT, the dataset you would like to download, and the required parameters, you can call <code>c4h_get()</code> as below. In these 3 examples, we download reanalysis data from ERA5-Land, and two examples of downloading seasonal monthly forecasts, once over the hindcast period and once as an example corresponding forecast dataset.</p>
+<blockquote>
+<p>💡 <strong>Note</strong>: It can take some time to download all the data for your analysis, depending on the volume of data you have requested. For example, to download hourly global data from 1940-present will take much longer than to download monthly data for a specific region from 1990-2020. Therefore it is recommended to double check you are requesting exactly the data you need for your analysis before beginning the download.</p>
+</blockquote>
+<div id="era5-land-data" class="section level3">
+<h3>5.1. ERA5-Land data</h3>
+<p>This example downloads monthly mean 2m temperature from the ERA5-Land reanalysis for April and May of 2010, 2011, and 2012. The data is downloaded for the box defined by latitudes 33 and -23, and longitudes -93 and -17. The files are saved in the current working directory with the name “era5land” followed by the year and month of the data (e.g. <code>era5land_201004.nc</code>). The names of the files where the data is saved will be printed in the console.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true"></a><span class="co"># Download reanalysis data</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">pat =</span> pat_api,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true"></a>        <span class="dt">dataset =</span> <span class="st">&quot;reanalysis-era5-land-monthly-means&quot;</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true"></a>        <span class="dt">product_type =</span> <span class="st">&quot;monthly_averaged_reanalysis&quot;</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true"></a>        <span class="dt">variable =</span> <span class="st">&quot;2m_temperature&quot;</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true"></a>        <span class="dt">year =</span> <span class="kw">c</span>(<span class="dv">2010</span>, <span class="dv">2011</span>, <span class="dv">2012</span>),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true"></a>        <span class="dt">month =</span> <span class="kw">c</span>(<span class="dv">4</span>, <span class="dv">5</span>),</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true"></a>        <span class="dt">bbox =</span> <span class="kw">c</span>(<span class="dv">33</span>, <span class="dv">-93</span>, <span class="dv">-23</span>, <span class="dv">-17</span>),</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true"></a>        <span class="dt">outname =</span> <span class="st">&quot;era5land&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: In this case (for monthly-mean reanalysis data from ERA5-Land), you can download monthly-mean daily-mean data by selecting <code>product_type = &quot;monthly_averaged_reanalysis&quot;</code>. The option to download monthly-mean data from a specific hour of day is not yet implemented (for example, monthly-mean midday temperature).</p>
+</blockquote>
+</div>
+<div id="hindcast-data" class="section level3">
+<h3>5.2. Hindcast data</h3>
+<p>This example downloads monthly mean 2m temperature, 2m dewpoint temperature, and total precipitation from the seasonal monthly single levels dataset for the ECMWF system 51 prediction system. The data will be downloaded for the forecasts issued in April 2010, 2011, and 2012, for leadtime months of April and May. The data will be downloaded for the same bounding box. The files will be saved in the specified directory with the name “hindcast” followed by the years and months of the data (e.g. <code>/path/to/dir/hindcast_201004.nc</code>). The names of the files where the data is saved will be printed in the console.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true"></a><span class="co"># Download hindcast data</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">pat =</span> pat_api,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true"></a>        <span class="dt">dataset =</span> <span class="st">&quot;seasonal-monthly-single-levels&quot;</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true"></a>        <span class="dt">originating_centre =</span> <span class="kw">c</span>(<span class="st">&quot;ecmwf&quot;</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true"></a>        <span class="dt">system =</span> <span class="kw">c</span>(<span class="st">&quot;51&quot;</span>),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true"></a>        <span class="dt">variable =</span> <span class="kw">c</span>(<span class="st">&quot;2m_temperature&quot;</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true"></a>                     <span class="st">&quot;2m_dewpoint_temperature&quot;</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true"></a>                     <span class="st">&quot;total_precipitation&quot;</span>),</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true"></a>        <span class="dt">product_type =</span> <span class="kw">c</span>(<span class="st">&quot;monthly_mean&quot;</span>),</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true"></a>        <span class="dt">year =</span> <span class="kw">c</span>(<span class="dv">2010</span>, <span class="dv">2011</span>, <span class="dv">2012</span>), <span class="dt">month =</span> <span class="kw">c</span>(<span class="dv">4</span>),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true"></a>        <span class="dt">leadtime_month =</span> <span class="kw">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true"></a>        <span class="dt">bbox =</span> <span class="kw">c</span>(<span class="dv">33</span>, <span class="dv">-93</span>, <span class="dv">-23</span>, <span class="dv">-17</span>),</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true"></a>        <span class="dt">outpath =</span> <span class="st">&quot;/path/to/dir/&quot;</span>,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true"></a>        <span class="dt">outname =</span> <span class="st">&quot;hindcast&quot;</span>)</span></code></pre></div>
+</div>
+<div id="forecast-data" class="section level3">
+<h3>5.3. Forecast data</h3>
+<p>This example downloads the data in the same format as above, except this time we only request one variable (precipitation), and for the forecast issued in April 2025. The file is saved in <code>/path/to/dir/forecast_202504.nc</code>.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a><span class="co"># Download forecast data</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true"></a><span class="kw">c4h_get</span>(<span class="dt">pat =</span> pat_api,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a>        <span class="dt">dataset =</span> <span class="st">&quot;seasonal-monthly-single-levels&quot;</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true"></a>        <span class="dt">originating_centre =</span> <span class="kw">c</span>(<span class="st">&quot;ecmwf&quot;</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true"></a>        <span class="dt">system =</span> <span class="kw">c</span>(<span class="st">&quot;51&quot;</span>),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true"></a>        <span class="dt">variable =</span> <span class="kw">c</span>(<span class="st">&quot;total_precipitation&quot;</span>),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true"></a>        <span class="dt">product_type =</span> <span class="kw">c</span>(<span class="st">&quot;monthly_mean&quot;</span>),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true"></a>        <span class="dt">year =</span> <span class="kw">c</span>(<span class="dv">2025</span>),</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true"></a>        <span class="dt">month =</span> <span class="kw">c</span>(<span class="dv">4</span>),</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true"></a>        <span class="dt">leadtime_month =</span> <span class="kw">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true"></a>        <span class="dt">bbox =</span> <span class="kw">c</span>(<span class="dv">33</span>, <span class="dv">-93</span>, <span class="dv">-23</span>, <span class="dv">-17</span>),</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true"></a>        <span class="dt">outpath =</span> <span class="st">&quot;/path/to/dir/&quot;</span>,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true"></a>        <span class="dt">outname =</span> <span class="st">&quot;forecast&quot;</span>)</span></code></pre></div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

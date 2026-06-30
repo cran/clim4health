@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>clim4health verification</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">clim4health verification</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#load-the-package-and-sample-data">0. Load the package and sample data</a></li>
+<li><a href="#key-c4h_verify-arguments">1. Key c4h_verify arguments</a></li>
+<li><a href="#verification-metrics">2. Verification metrics</a>
+<ul>
+<li><a href="#statistical-significance">Statistical Significance</a></li>
+</ul></li>
+<li><a href="#example-skill-assessment">3. Example skill assessment</a>
+<ul>
+<li><a href="#choosing-arguments-in-c4h_verify">Choosing arguments in c4h_verify</a></li>
+</ul></li>
+</ul>
+</div>
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p>This vignette provides an introduction to the <code>c4h_verify()</code> function, used for forecast verification. Forecast verification is an important step in evaluating the performance of climate forecasts, especially relevant in the development of climate-related early warning systems, since a forecast with poor skill may not provide reliable information to users. Verification involves comparing forecasted values (from a hindcast) to observed values (e.g. from reanalysis) to assess the performance of the prediction system at a given location, time, and leadtime. It is often necessary to <em>downscale</em> the hindcast to the same spatial resolution as the observations before performing the verification, which can be done using <code>c4h_downscale()</code>.</p>
+<p>Within this vignette, the different verification metrics are described, and examples of how to use the function are provided.</p>
+</div>
+<div id="load-the-package-and-sample-data" class="section level2">
+<h2>0. Load the package and sample data</h2>
+<p>First, let’s load the package.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="kw">library</span>(clim4health)</span></code></pre></div>
+<p>Let’s load some sample data that we can use to demonstrate the verification methods.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a>hcst_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/hindcast/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true"></a>hcst_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(hcst_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true"></a>hcst &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(hcst_path,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="st">&quot;all&quot;</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true"></a>rean_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/reanalysis/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true"></a>rean_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(rean_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true"></a>rean &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(rean_path,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span></code></pre></div>
+<p>Look at the dimensions of the observed and hindcast datasets (recall we can use <code>dim(rean$data)</code> or <code>rean$dims</code>). We can see that <code>rean</code> has more latitude and longitude points, despite covering the same area - it has <em>higher spatial resolution.</em></p>
+<p>First, we need to downscale the hindcast to the same spatial resolution as the observations. In the same step, let’s convert to degrees Celsius.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true"></a>hcst &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(hcst, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true"></a>rean &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(rean, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true"></a>dwn &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Intbc&quot;</span>, <span class="dt">exp =</span> hcst, <span class="dt">obs =</span> rean,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true"></a>                     <span class="dt">method_remap =</span> <span class="st">&quot;bilinear&quot;</span>, <span class="dt">method_bc =</span> <span class="st">&quot;evmos&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: Instead of downscaling, you could also spatially aggregate the hindcast and reanalysis data using <code>c4h_space()</code> to obtain the same spatial resolution, before calculating any skill metrics.</p>
+</blockquote>
+<p>Let’s explore the functionality of <code>c4h_verify()</code> and the different verification metrics that can be calculated, before applying them in examples.</p>
+</div>
+<div id="key-c4h_verify-arguments" class="section level2">
+<h2>1. Key c4h_verify arguments</h2>
+<p><code>c4h_verify()</code> takes many input parameters depending on the skill metrics to be calculated. The following are the key input arguments:</p>
+<ol style="list-style-type: decimal">
+<li><code>exp</code>: an <code>s2dv_cube</code> object containing the experimental data.</li>
+<li><code>obs</code>: an <code>s2dv_cube</code> object containing the observational data.</li>
+<li><code>metrics</code>: a character vector identifying the verification metrics to be calculated.</li>
+</ol>
+<p>Depending on the metrics chosen, additional optional arguments may be selected, which will be discussed below.</p>
+</div>
+<div id="verification-metrics" class="section level2">
+<h2>2. Verification metrics</h2>
+<p>There are many widely-used metrics to assess the quality of a forecast product. These typically compare the hindcasts and observations to see when the hindcast makes reasonable predictions of the observed values. The following are optional metrics that may be calculated within <code>c4h_verify()</code> and are selected using the <code>metrics</code> parameter.</p>
+<p>The metrics are calculated by comparing forecast ensemble member predictions to observations.</p>
+<div id="bss---brier-skill-score" class="section level4">
+<h4><code>&quot;BSS&quot;</code> - Brier Skill Score</h4>
+<p>This is a skill score for binary or categorical outcomes (for example, does a forecast successfully predict above normal temperatures?). The <strong>Brier Score (BS)</strong> measures the mean squared error between forecast probabilities and actual outcomes, and the associated <strong>skill score (BSS)</strong> compares the forecast’s BS to a reference forecast BS (often the climatology).</p>
+<p><strong>In the example of predicting above-median temperatures in a given month:</strong></p>
+<ol style="list-style-type: decimal">
+<li>The median temperature for a given month is the 50th percentile temperature across all the years of the observations. Temperatures are classified as “above-median” if they exceed this average.</li>
+<li>The climatological reference forecast assigns a 50% probability to above-median temperatures every time (since by definition half of all observed values lie above the median). The BSS measures how much better the ensemble forecast is compared to always predicting this 50% probability.</li>
+<li>Comparing the Brier Scores of the forecast to the climatological reference:
+<ul>
+<li>BSS<sub>forecast</sub> = 1: perfect forecast - all ensemble members predict above-median temperatures on every occasion when the event (observed temperature above the median) occurs, and no ensemble members predict it when it does not occur</li>
+<li>BSS<sub>forecast</sub> = 0: no added skill over climatology — the forecast performs no better than always predicting a 50% probability</li>
+<li>BSS<sub>forecast</sub> &lt; 0: the forecast performs worse than climatology and provides no useful additional information. For example, for a given observed “above-median” month, perhaps only 10% of ensemble members predict above-median temperatures.</li>
+</ul></li>
+</ol>
+<p>Two commonly used thresholds for BSS are BSS10 and BSS90: these define the categories as the 10th and 90th percentiles respectively. They are useful to assess whether the forecast correctly predicts extremes.</p>
+<p>For example, BSS90 assesses whether the forecast can predict when temperatures exceed the 90th percentile threshold (the 90th percentile is the value that 90% of the observed temperatures fall below). In this case:</p>
+<ol style="list-style-type: decimal">
+<li>The 90th percentile temperature for a given month is calculated by considering the observed temperature distribution for that month across all years of the observations. The climatological reference forecast assigns a 10% probability to above-90th-percentile temperatures every time (since by definition only 10% of observed values exceed this threshold). The BSS90 measures how much better the ensemble forecast is compared to always predicting this 10% probability.</li>
+<li>Comparing the Brier Scores of the forecast to the climatological reference:
+<ul>
+<li>BSS<sub>forecast</sub> = 1: perfect forecast — all ensemble members predict above-90th-percentile temperatures on every occasion when the event occurs, and no ensemble members predict it when it does not</li>
+<li>BSS<sub>forecast</sub> = 0.5: added skill over climatology - the forecast performs better than always predicting a 10% probability</li>
+<li>BSS<sub>forecast</sub> = 0: no added skill over climatology — the forecast performs no better than always predicting a 10% probability</li>
+<li>BSS<sub>forecast</sub> &lt; 0: the forecast performs worse than climatology and provides no useful additional information. For example, for a given observed above-90th-percentile month, perhaps only 2% of ensemble members predict above-90th-percentile temperatures.</li>
+</ul></li>
+</ol>
+</div>
+<div id="rpss---ranked-probability-skill-score" class="section level4">
+<h4><code>&quot;RPSS&quot;</code> - Ranked Probability Skill Score</h4>
+<p>This skill score is based on the <strong>Ranked Probability Score (RPS)</strong>, which extends the Brier Score (and associated skill) to multiple ordered categories. For example, you may wish to assess a forecast’s ability to predict below-normal, near-normal and above-normal temperatures, where above-normal corresponds to temperatures over the 66th percentile, and below-normal to those below the 33rd.</p>
+<ol style="list-style-type: decimal">
+<li>The climatology by definition correctly categorises temperatures as “above normal” 33% of the time, “near normal” 33% of the time, and “below normal” 33% of the time. The RPSS measures how much better the ensemble forecast is compared to always predicting this uniform 33%/33%/33% distribution across categories.</li>
+<li>Comparing the Ranked Probability Scores of the forecast to the climatological reference:
+<ul>
+<li>RPSS<sub>forecast</sub> = 1: perfect forecast — the ensemble assigns 100% probability to the correct temperature category every time (every ensemble member predicts the correct observed category on every occasion)</li>
+<li>RPSS<sub>forecast</sub> = 0: no added skill over climatology — the forecast performs no better than always predicting an equal probability across all three categories</li>
+<li>RPSS<sub>forecast</sub> &lt; 0: the forecast performs worse than climatology and provides no useful additional information. For example, the ensemble may systematically assign high probability to the wrong category.</li>
+</ul></li>
+</ol>
+</div>
+<div id="crpss---continuous-ranked-probability-skill-score" class="section level4">
+<h4><code>&quot;CRPSS&quot;</code> - Continuous Ranked Probability Skill Score</h4>
+<p>The <strong>Continuous Ranked Probability Score (CRPS)</strong> measures the integrated squared difference between the forecast’s cumulative probability distribution and the observed value, represented as a step function. It differs from the BS and RPS in that it considers the full continuous probability distribution rather than discrete categories. The <strong>Continuous Ranked Probability Skill Score (CRPSS)</strong> compares the CRPS of a forecast to that of a reference (often climatology).</p>
+<ol style="list-style-type: decimal">
+<li>CRPSS values:
+<ul>
+<li>CRPSS<sub>forecast</sub> = 1: perfect forecast — the forecast probability distribution perfectly matches the observed value every time (i.e. every ensemble member predicts the observed value on every occasion - a highly unlikely scenario!)</li>
+<li>CRPSS<sub>forecast</sub> = 0: no added skill over climatology — the forecast performs no better than the climatological probability distribution</li>
+<li>CRPSS<sub>forecast</sub> &lt; 0: the forecast performs worse than climatology and provides no useful additional information.</li>
+</ul></li>
+</ol>
+</div>
+<div id="absbiasss---absolute-bias-skill-score" class="section level4">
+<h4><code>&quot;AbsBiasSS&quot;</code> - Absolute Bias Skill Score</h4>
+<p><strong>Absolute bias (AbsBias)</strong> measures the absolute difference between the mean forecast value (over ensemble members) and the mean observed value (the climatological mean). Its associated skill score <strong>(AbsBiasSS)</strong> compares the forecast AbsBias with that of a climatological reference.</p>
+</div>
+<div id="mse---mean-squared-error" class="section level4">
+<h4><code>&quot;MSE&quot;</code> - Mean Squared Error</h4>
+<p>The average of the squared differences between forecast ensemble mean and observed values. The lower the value, the smaller the errors. Large errors contribute more to the MSE because of the squared transformation.</p>
+</div>
+<div id="msss---mean-squared-error-skill-score" class="section level4">
+<h4><code>&quot;MSSS&quot;</code> - Mean Squared Error Skill Score</h4>
+<p>The skill score associated with the MSE.</p>
+<ol style="list-style-type: decimal">
+<li>As before, MSSS values for a forecast when compared to a reference (climatology):
+<ul>
+<li>MSSS<sub>forecast</sub> = 1: a perfect forecast</li>
+<li>MSSS<sub>forecast</sub> = 0: the forecast performs as well as the climatology with no additional skill</li>
+<li>MSSS<sub>forecast</sub> &lt; 0: the forecast performs worse than the climatology.</li>
+</ul></li>
+</ol>
+</div>
+<div id="rmse---root-mean-squared-error" class="section level4">
+<h4><code>&quot;RMSE&quot;</code> - Root Mean Squared Error</h4>
+<p>The square root of the MSE, returned in the same units as the original forecast and observation values. The lower the value, the smaller the errors. Large errors are still weighted more heavily due to the squaring step, but the square root makes the result more interpretable than the MSE.</p>
+</div>
+<div id="rmsss---root-mean-square-skill-score" class="section level4">
+<h4><code>&quot;RMSSS&quot;</code> - Root Mean Square Skill Score</h4>
+<p>The skill score associated with the Root Mean Squared Error (RMSE), which is the square root of the MSE.</p>
+</div>
+<div id="rocss---relative-operating-characteristic-skill-score" class="section level4">
+<h4><code>&quot;ROCSS&quot;</code> - Relative Operating Characteristic Skill Score</h4>
+<p>The <strong>Relative Operating Characteristic Skill Score (ROCSS)</strong> assesses the discriminatory ability of a forecast. It is based on the ROC curve, which plots the Hit Rate against the False Alarm Rate across multiple probability thresholds:</p>
+<ul>
+<li><em>Hit Rate</em>: the forecast predicts the event, and it occurs</li>
+<li><em>False Alarm Rate</em>: the forecast predicts the event, but it does not occur</li>
+</ul>
+<p>For a binary event such as “temperature above mean” and a probabilistic forecast, a probability threshold is applied to convert the forecast into a binary prediction (e.g. “predict the event if more than 50% of ensemble members predict it”). By varying this threshold, a Hit Rate and False Alarm Rate are calculated at each value, and the ROC curve is plotted comparing these (example below).</p>
+<blockquote>
+<p>💡 <strong>Note</strong>: In the context of statistical modelling (for example, of disease cases), the Hit Rate is the same as the sensitivity, and the False Alarm Rate is the same as <code>1 - specificity</code>.</p>
+</blockquote>
+<ul>
+<li><p>A “good” forecast has a high hit rate and low false alarm rate, so lies above the diagonal</p></li>
+<li><p>A random forecast performs no better than chance, producing equal hit and false alarm rates at every threshold, and so lies on the diagonal</p></li>
+<li><p>A “bad” forecast has a higher false alarm rate than hit rate, so lies below the diagonal.</p></li>
+</ul>
+<p>To calculate the ROCSS, we calculate the area under the curve (AUC), which ranges from 0 to 1 where a higher value indicates better discrimination. The <strong>ROCSS = 2*AUC - 1</strong>, giving:</p>
+<ul>
+<li><p>ROCSS = 1: perfect discrimination — at some probability threshold, the forecast achieves a hit rate of 100% and a false alarm rate of 0%</p></li>
+<li><p>ROCSS = 0: no discrimination — the forecast performs no better than chance</p></li>
+<li><p>ROCSS &lt; 0: worse than random — the forecast has a higher false alarm rate than hit rate, and would perform better if predictions were reversed.</p></li>
+</ul>
+</div>
+<div id="statistical-significance" class="section level3">
+<h3>Statistical Significance</h3>
+<p>For skill scores where significance testing is applicable (BSS, RPSS, CRPSS, MSSS, RMSSS, ROCSS), a p-value is calculated to assess whether the forecast skill is significantly different from zero (i.e. significantly better or worse than climatology). A significance threshold of α = 0.05 is applied by default, meaning that a skill score is considered statistically significant if there is less than a 5% probability that the observed skill arose by chance.</p>
+<ul>
+<li>A skill score marked as significant (p &lt; 0.05) suggests that the forecast has genuine skill beyond climatology, and the result is unlikely to be due to random variation</li>
+<li>A skill score that is not significant (p ≥ 0.05) does not necessarily mean the forecast has no skill — it may reflect insufficient sample size (e.g. a short hindcast period) rather than a truly unskillful forecast.</li>
+</ul>
+<blockquote>
+<p>💡 <strong>Note</strong>: Significance testing is not typically applied to raw error metrics (MSE, RMSE, AbsBias) since these are not expressed relative to a reference and do not have a natural null hypothesis of zero.</p>
+</blockquote>
+<hr />
+</div>
+</div>
+<div id="example-skill-assessment" class="section level2">
+<h2>3. Example skill assessment</h2>
+<p>Using the data loaded and downscaled above, let’s perform an example skill assessment. In this example, we have only loaded 3 years of data for each leadtime, which means that we do not have a lot of information to assess whether the hindcast is skillful or not. However, the general process is (for gridded data):</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true"></a>skill &lt;-<span class="st"> </span><span class="kw">c4h_verify</span>(<span class="dt">exp =</span> dwn<span class="op">$</span>exp, </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true"></a>                    <span class="dt">obs =</span> dwn<span class="op">$</span>obs,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true"></a>                    <span class="dt">metrics =</span> <span class="kw">c</span>(<span class="st">&quot;BSS&quot;</span>, <span class="st">&quot;CRPSS&quot;</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true"></a>                    <span class="dt">brier_thresholds =</span> <span class="kw">c</span>(<span class="fl">0.1</span>, <span class="fl">0.9</span>))</span></code></pre></div>
+<p>The output of <code>c4h_verify</code> is a list of lists. The outer list contains the names of the metrics, and the inner contains the value of the metric and its significance, if applicable. In the above, we calculated the Brier Skill Score (BSS) at the 10th and 90th percentiles and Continuous Ranked Probability Skill Score (CRPSS), so we can find them in the list as:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="kw">names</span>(skill)</span></code></pre></div>
+<p>Within each metric, we save the value and the significance (by default alpha = 0.05). Looking at the dimensions of the outputs, note that the <code>sdate</code> dimension will now always have length 1, because the skill is calculated by assessing statistical relationships across the start dates.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a><span class="kw">names</span>(skill<span class="op">$</span>BSS10)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a><span class="kw">print</span>(skill<span class="op">$</span>BSS10<span class="op">$</span>bss<span class="op">$</span>dims)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: Because we have loaded so little data, the significance of all our metrics is FALSE. If we were to load more data, we would see that our hindcast has significant skill in some locations or for some dates.</p>
+</blockquote>
+<p>Each value and significance is an <code>s2dv_cube</code> object. They can be plotted using <code>c4h_plotskill()</code>.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a><span class="kw">c4h_plotskill</span>(skill<span class="op">$</span>BSS10<span class="op">$</span>bss, skill<span class="op">$</span>BSS10<span class="op">$</span>sign, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>, <span class="dt">boundaries =</span> <span class="st">&quot;countries&quot;</span>)</span></code></pre></div>
+<div id="choosing-arguments-in-c4h_verify" class="section level3">
+<h3>Choosing arguments in c4h_verify</h3>
+<p>There are many optional arguments in <code>c4h_verify()</code> that the user can specify to tailor their skill assessment. Currently, we recommend using the default values for most of these, but here we provide some guidance on how to choose them.</p>
+<blockquote>
+<p>💡 <strong>Note</strong>: Currently, <code>c4h_verify()</code> applies arguments across all metrics (except for a minority of cases, explained below). This is why it is recommended to use the default values. In future, it will be possible to specify arguments for specific metrics.</p>
+</blockquote>
+<div id="ref" class="section level4">
+<h4><code>ref</code></h4>
+<p>This argument should include an optional s2dv_cube containing a reference forecast to be used in the skill score calculations. If not provided, the climatological forecast is used as the reference forecast. In this case, the skill scores are then calculated by comparing the forecast provided in <code>exp</code> to the climatology of a forecast provided in <code>ref</code> - you would thus expect the skill scores to be 0 everywhere if using the same forecast in <code>exp</code> and <code>ref</code>.</p>
+</div>
+<div id="brier_thresholds" class="section level4">
+<h4><code>brier_thresholds</code></h4>
+<p>This argument is only relevant if “BSS” is included in <code>metrics</code>. It is a numeric vector of thresholds to be applied to calculate different Brier Skill Scores. The default is <code>c(0.1, 0.9)</code>, which corresponds to the BSS10 and BSS90 respectively. You could specify other thresholds, for example <code>c(0.33, 0.66)</code> to calculate the BSS33 and BSS66, which would correspond to the 33rd and 66th percentiles respectively. In this case, you would then be assessing the forecast’s ability to predict below-normal and above-normal values respectively.</p>
+</div>
+<div id="prob_thresholds" class="section level4">
+<h4><code>prob_thresholds</code></h4>
+<p><code>prob_thresholds</code> acts similarly to <code>brier_thresholds</code>, but it is used when “RPSS” or “ROCSS” is in <code>metrics</code>. The default is <code>c(1/3, 2/3)</code>, which corresponds to assessing the ability of the forecast to predict below-normal, normal, and above-normal values simultaneously. You could specify other thresholds, such as <code>c(0.2, 0.4, 0.6, 0.8)</code> to assess the forecast’s ability to predict values in the 5 categories defined by the quintiles.</p>
+</div>
+<div id="sig_method-and-sig_method.type" class="section level4">
+<h4><code>sig_method</code> and <code>sig_method.type</code></h4>
+<p><code>sig_method</code> indicates the method used to calculate significance. The default is different for different metrics. For “BSS”, “RPSS”, “CRPSS”, and “AbsBiasSS”, the default is <code>&quot;RandomWalk&quot;</code>. For “MSSS” and “RMSSS”, the default is “one-sided Fisher”. <code>&quot;Diebold-Mariano&quot;</code> is also possible for “RPSS” and “BSS”.</p>
+<p><code>sig_method.type</code> indicates the type of test to be applied if using a Random Walk <code>sig_method</code>. The default is <code>&quot;two.sided.approx&quot;</code>, which assesses whether <code>exp</code> and <code>ref</code> are significantly different in skill with a two-sided test using an approximation. Other options include <code>&quot;two.sided&quot;</code>, which uses an exact two-sided test, and <code>&quot;greater&quot;</code> or <code>&quot;less&quot;</code>. <code>&quot;greater&quot;</code> assesses whether <code>exp</code> shows significantly better skill than <code>ref</code> with a one-sided test for negatively-oriented scores (scores where lower values are better), while <code>&quot;less&quot;</code> assesses whether <code>exp</code> shows significantly better skill than <code>ref</code> with a one-sided test for positively-oriented scores (scores where higher values are better). Examples of negatively-oriented scores are “RPS” and “RMSE”, and examples of positively-oriented scores are “ROC”. Thus, if you wish to assess skill using a one-sided test, you could set <code>sig_method.type = &quot;greater&quot;</code> for calculating “RPSS” and “RMSSS”, and <code>sig_method.type = &quot;less&quot;</code> for calculating “ROCSS”. More details can be found in the documentation of <code>s2dv::RandomWalkTest()</code>.</p>
+</div>
+<div id="alpha" class="section level4">
+<h4><code>alpha</code></h4>
+<p>This is the significance level to be applied in the significance testing of the skill scores. The default is 0.05. This value is applied across all metrics, but in some specific cases, the value will be incompatible with a chosen significance test, and the default will be applied. In such cases, a warning is issued!</p>
+</div>
+<div id="ncores" class="section level4">
+<h4><code>ncores</code></h4>
+<p>This is the number of cores to be used in the parallelisation of the skill score calculations. The default is 1, so no parallelisation is applied. If you have a large dataset and want to speed up the calculations, you can increase this value. An error will be returned if you specify a value higher than the number of cores available on your machine.</p>
+</div>
+<div id="n.eff" class="section level4">
+<h4><code>N.eff</code></h4>
+<p>This argument specifies the effective sample size to use in the significance testing for metrics “BSS”, “RPSS”, “CRPSS”, or “RMSSS”. The default is NA, which uses the effective number of independent observations calculated from the data using s2dv::Eno().</p>
+</div>
+<div id="indices_for_clim" class="section level4">
+<h4><code>indices_for_clim</code></h4>
+<p>This is a vector of the indices to be taken along the <code>sdate</code> dimension for computing the thresholds between probabilistic categories. If NULL (default), the whole time period is used. If you wanted to specify the probability thresholds based only on the first 10 years of the data, you could set <code>indices_for_clim = 1:10</code>. This argument is only relevant if “BSS”, “RPSS”, “CRPSS”, or “ROCSS” is in <code>metrics</code>.</p>
+</div>
+<div id="cross.val-and-clim.cross.val" class="section level4">
+<h4><code>cross.val</code> and <code>clim.cross.val</code></h4>
+<p>These arguments are logical values (TRUE/FALSE) that indicate whether to apply cross-validation (i.e. excluding values) in the calculation of the probability categories. It is recommended to use their default values (FALSE, TRUE, respectively).</p>
+</div>
+<div id="weights_exp-and-weights_ref" class="section level4">
+<h4><code>weights_exp</code> and <code>weights_ref</code></h4>
+<p>This is an array to use to weight the forecast/reference ensemble members in the probability category calculations. The default is NULL, which means that no weighting is applied. This is recommended.</p>
+</div>
+<div id="comp_dim-and-limits" class="section level4">
+<h4><code>comp_dim</code> and <code>limits</code></h4>
+<p><code>comp_dim</code> refers to the dimension along which to only take into account complete data. That is to say, data is removed along <code>comp_dim</code> if there is at least one NA between <code>limits</code>, where the argument <code>limits</code> specifies the range of indices along <code>comp_dim</code> to be considered. It is recommended to use the default values for these arguments, which means that no data is removed.</p>
+</div>
+<div id="conf" class="section level4">
+<h4><code>conf</code></h4>
+<p>If “MSE” or “RMSE” is in <code>metrics</code>, <code>conf</code> specifies whether or not to return the confidence intervals. By default, they are returned (<code>conf = TRUE</code>).</p>
+</div>
+<div id="na.rm" class="section level4">
+<h4><code>na.rm</code></h4>
+<p>By default, this is FALSE, meaning that NA values are not removed in the calculations of “BSS”, “RPSS”, or “AbsBiasSS”. If any NA value is present, then the function will return NA there.</p>
+</div>
+<div id="sign-and-pval" class="section level4">
+<h4><code>sign</code> and <code>pval</code></h4>
+<p>For the metrics “MSSS” and “RMSSS”, <code>sign</code> and <code>pval</code> specify whether or not to compute the statistical significance and p-values of the test Ho: (R)MSSS = 0. By default, <code>sign</code> is TRUE and <code>pval</code> is FALSE. The default is that the significance is returned (TRUE/FALSE), but the p-values used to calculate this are not).</p>
+</div>
+<div id="rocss_cat" class="section level4">
+<h4><code>rocss_cat</code></h4>
+<p>This argument should be an integer indicating the category to be returned when calculating “ROCSS”. The default is 1, which corresponds to the first category defined by <code>prob_thresholds</code>. With the default <code>prob_thresholds = c(1/3, 2/3)</code>, this corresponds to the first category (i.e. below normal). If you wanted to calculate the ROCSS for the second category (i.e. normal), you would set <code>rocss_cat = 2</code>. It is currently only possible to return one category at a time.</p>
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>clim4health glossary</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">clim4health glossary</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#glossary">Glossary</a></li>
+</ul>
+</div>
+
+<div id="overview" class="section level1">
+<h1>Overview</h1>
+<p><strong>clim4health</strong> is an R package designed to load, transform, process, plot, and save climate data. It is specifically designed for use in downscaling and verification of seasonal forecast data.</p>
+<p>The <strong>clim4health</strong> package is intended for use with other packages developed within the <a href="https://www.harmonize-tools.org/">HARMONIZE</a> project, to spatially and temporally harmonize multiple sources of data for use in health impact studies.</p>
+<p>This vignette provides an overview of core terms used within the <strong>clim4health</strong> package, in particular those relating to climate data, downscaling, and verification.</p>
+</div>
+<div id="glossary" class="section level1">
+<h1>Glossary</h1>
+<table>
+<caption>Table 1: Glossary of Terms.</caption>
+<colgroup>
+<col width="7%"></col>
+<col width="92%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Term</th>
+<th align="left">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Bias</strong></td>
+<td align="left">The systematic differences (for example, a tendency to overestimate temperature) between a climate model and observed climate.</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Calibration</strong></td>
+<td align="left">The statistical adjustment of raw model outputs to correct for systematic biases and improve reliability using the observational reference. Calibration typically involves comparing historical forecasts with observations to develop correction factors that are then applied to new forecasts.</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Climate Model</strong></td>
+<td align="left">Mathematical model for quantitatively describing, simulating, and analysing the interactions between the atmosphere and underlying surface (e.g., ocean, land, and ice), relying on underlying physical principles and equations. Climate models are used to simulate past, present, and future climate conditions.</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Climatology</strong></td>
+<td align="left">The long-term average of meteorological variables calculated over a specific baseline period.</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Downscaling</strong></td>
+<td align="left">The process of translating coarse-resolution global model forecasts to finer spatial scales to provide more localised predictions. Downscaling can be statistical (using empirical relationships between large-scale and local conditions) or dynamical (using higher-resolution regional models nested within global models). Downscaling may also include bias adjustments to reduce model biases.</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Ensemble</strong></td>
+<td align="left">A collection of multiple forecast simulations (called members) for the same time period, created by running a model with slightly different initial conditions or model parameters. Ensembles help quantify uncertainty by showing the range of possible outcomes rather than a single deterministic prediction.</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Forecast date</strong></td>
+<td align="left">The future date or period for which a prediction is made.</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Leadtime</strong></td>
+<td align="left">The interval between initialisation date and forecast date.</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Hindcast</strong></td>
+<td align="left">Historical forecast initialised using observed conditions.</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Hindcast period</strong></td>
+<td align="left">A standard period (1994 to 2016) used to calibrate and assess the skill of the forecast model.</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Initialisation (start) date</strong></td>
+<td align="left">The specific date when a forecast model begins its simulation.</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Reanalysis</strong></td>
+<td align="left">A dataset created by combining historical observations with a consistent modern forecast model to produce a comprehensive, physically coherent record of past weather conditions. Reanalysis datasets provide a gridded, gap-free representation of historical conditions and are often used as reference data for model development and validation.</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Skill</strong></td>
+<td align="left">The ability of a forecast model to correctly predict an outcome. It can be measured using a variety of different metrics.</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Uncertainty</strong></td>
+<td align="left">The range of possible outcomes in a forecast, typically represented by the spread of ensemble members. Greater uncertainty indicates a wider range of possible outcomes and typically lower confidence in any specific outcome.</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Verification or validation</strong></td>
+<td align="left">The process of evaluating forecast performance by comparing predictions to observed outcomes. Validation metrics may include measures of accuracy, bias, reliability, and skill relative to reference forecasts like climatology.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

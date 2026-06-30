@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>clim4health downscale</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">clim4health downscale</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#load-the-package-and-sample-data">0. Load the package and sample data</a></li>
+<li><a href="#key-c4h_downscale-arguments">1. Key c4h_downscale arguments</a></li>
+<li><a href="#downscaling-methods-gridded-data">2. Downscaling methods (gridded data)</a>
+<ul>
+<li><a href="#method-1-interpolation">Method 1: Interpolation</a></li>
+<li><a href="#method-2-interpolation-plus-bias-correction">Method 2: Interpolation plus bias correction</a></li>
+<li><a href="#method-3-interpolation-plus-linear-regression">Method 3: Interpolation plus linear regression</a></li>
+<li><a href="#method-4-analogs">Method 4: Analogs</a></li>
+</ul></li>
+<li><a href="#downscaling-to-point-locations">3. Downscaling to point locations</a></li>
+<li><a href="#calibration">4. Calibration</a></li>
+<li><a href="#considerations-for-downscaling-common-variables">5. Considerations for downscaling common variables</a></li>
+<li><a href="#parameter-selection">Parameter selection</a></li>
+</ul>
+</div>
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p>This vignette provides an introduction to the <code>c4h_downscale()</code> function, used for statistical downscaling of climate data. The different downscaling methodologies are described, and examples of how to use the function are provided. Finally, some considerations for downscaling common variables are discussed.</p>
+</div>
+<div id="load-the-package-and-sample-data" class="section level2">
+<h2>0. Load the package and sample data</h2>
+<p>First, let’s load the package.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="kw">library</span>(clim4health)</span></code></pre></div>
+<p>Let’s load some sample data that we can use to demonstrate the downscaling methods.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a>fcst_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/forecast/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true"></a>fcst_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(fcst_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true"></a>fcst &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(fcst_path,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2025</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="st">&quot;all&quot;</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true"></a>hcst_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/hindcast/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true"></a>hcst_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(hcst_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true"></a>hcst &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(hcst_path,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="st">&quot;all&quot;</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true"></a>rean_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/reanalysis/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true"></a>rean_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(rean_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true"></a>rean &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(rean_path,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span></code></pre></div>
+<p>We can also convert all data to degrees Celsius, as is described in the <code>clim4health_overview</code> vignette.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true"></a>fcst &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(fcst, <span class="st">&quot;celsius&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true"></a>hcst &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(hcst, <span class="st">&quot;celsius&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true"></a>rean &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(rean, <span class="st">&quot;celsius&quot;</span>)</span></code></pre></div>
+<p>Look at the dimensions of the observed and hindcast datasets (recall we can use <code>dim(rean$data)</code> or <code>rean$dims</code>). We can see that <code>rean</code> has more latitude and longitude points, despite covering the same area - it has <em>higher spatial resolution.</em> We can also see this by comparing the values of the latitude/longitude coordinates - notice that <code>rean</code> has 0.1º resolution, but <code>hcst</code> has 1º.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true"></a><span class="kw">print</span>(rean<span class="op">$</span>dims)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true"></a><span class="kw">print</span>(hcst<span class="op">$</span>dims)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true"></a><span class="kw">print</span>(rean<span class="op">$</span>coords<span class="op">$</span>latitude)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true"></a><span class="kw">print</span>(hcst<span class="op">$</span>coords<span class="op">$</span>latitude)</span></code></pre></div>
+<p>We can also plot the datasets to visually confirm the higher spatial resolution.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="co"># Hindcast data</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a><span class="kw">c4h_plot</span>(hcst, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>, <span class="dt">coordgrid =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a><span class="co"># Observations</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true"></a><span class="kw">c4h_plot</span>(rean, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>, <span class="dt">coordgrid =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+<p>We would like to increase the resolution of our forecast and hindcast data, which we will do by using <code>c4h_downscale()</code>.</p>
+</div>
+<div id="key-c4h_downscale-arguments" class="section level2">
+<h2>1. Key c4h_downscale arguments</h2>
+<p><code>c4h_downscale()</code> takes a variety of arguments depending on the downscaling to be performed. There are two required inputs for the function.</p>
+<ol style="list-style-type: decimal">
+<li><code>downscale_function</code>: a string identifying the method of downscaling to be used.</li>
+<li><code>exp</code>: an s2dv_cube object containing the experimental data (i.e. a hindcast) to establish the downscaling relationship. If <code>exp_cor</code> is not provided, the downscaling will be applied to <code>exp</code>.</li>
+</ol>
+<p>Additionally, arguments <code>obs</code> and <code>exp_cor</code> are often required.</p>
+<ol start="3" style="list-style-type: decimal">
+<li><code>obs</code>: an s2dv_cube object containing the observational data to be used for downscaling.</li>
+<li><code>exp_cor</code>: an s2dv_cube object of experimental data to downscale. The downscaling will be applied to this data, using the statistical relationship between <code>obs</code> and <code>exp</code>, if <code>exp_cor</code> is provided. For example, you can use the hindcast as <code>exp</code> and the forecast as <code>exp_cor</code> to obtain a downscaled forecast.</li>
+</ol>
+<p>The following figure shows the key arguments for <code>c4h_downscale()</code> depending on the downscaling method chosen.</p>
+<p><code>c4h_downscale()</code> returns a named list containing two elements, <code>exp</code> and <code>obs</code>. <code>exp</code> is an s2dv_cube object containing the downscaled experimental data (from either <code>exp</code> or <code>exp_cor</code>), and <code>obs</code> is an s2dv_cube object containing the observational data (from <code>obs</code>). This looks like:</p>
+<pre lang="markdown">
+forecast_downscaled$
+│
+├── exp$                    # s2dv_cube object containing the downscaled
+│    │                        experimental data
+│    ├── data                  # Array with named dimensions containing the
+│    │                           downscaled data       
+│    ├── dims                  # Named vector of the dimensions of the data
+│    │                           array
+│    ├── coords                # Named list of the coordinates of the data array 
+│    └── attrs                 # Named list of all attributes and metadata
+└── obs$                    # s2dv_cube object containing the (potentially
+    │                         downscaled) observational data
+    ├── data                   # Array with named dimensions containing the
+    │                            downscaled observational data       
+    ├── dims                   # Named vector of the dimensions of the data
+    │                            array
+    ├── coords                 # Named list of the coordinates of the data array 
+    └── attrs                  # Named list of all attributes and metadata
+</pre>
+<blockquote>
+<p>💡 <strong>Note</strong>: Often, the output <code>obs</code> is the same as the input <code>obs</code>. However, this will not always be the case - for example, if you choose to downscale to a sub-region of interest using the argument <code>bbox</code>, then <code>obs</code> will be cropped to this region as well.</p>
+</blockquote>
+</div>
+<div id="downscaling-methods-gridded-data" class="section level2">
+<h2>2. Downscaling methods (gridded data)</h2>
+<p>The downscaling methods available through <strong>clim4health</strong> are a simple interpolation, an interpolation plus bias correction (Intbc), an interpolation plus linear regression (Intlr), or the analogs method. Let’s explore the different downscaling options.</p>
+<div id="method-1-interpolation" class="section level3">
+<h3>Method 1: Interpolation</h3>
+<p>This is the simplest method of downscaling available through <strong>clim4health</strong>. It involves a regrid of coarse-scale gridded climate data onto a finer-scale grid, or a similar interpolation of gridded model data to a point location.</p>
+<blockquote>
+<p>💡 <strong>Note</strong>: Other downscaling methods, <em>Intbc</em> and <em>Intlr</em>, involve this method as a first step. These methods are explained below.</p>
+</blockquote>
+<p>Different interpolation methods, based on different mathematical approaches, can be applied: conservative, nearest neighbour, bilinear or bicubic. This method does not rely on any data for training (i.e. no observations are used to adjust the forecast data).</p>
+<ul>
+<li><p>First-order <strong>conservative</strong> regridding preserves the integral of the source field across grids.</p></li>
+<li><p>A <strong>nearest neighbour</strong> regridding considers the values of the nearest neighbours on the source grid, possibly weighted by their distance to the target point, and associates these to each target grid point.</p></li>
+<li><p>The <strong>bilinear</strong> approach uses a linear interpolation in two directions considering the four nearest grid cells of original data.</p></li>
+<li><p>Similarly, <strong>bicubic</strong> interpolation considers the sixteen nearest grid cells of the original data to generate polynomial cubic splines in two directions.</p></li>
+</ul>
+<p>Let’s try a basic interpolation downscaling. We will downscale the coarse hindcast to the higher-resolution observations. To use the <em>Interpolation</em> method with gridded data, we select <code>downscale_function = &quot;Interpolation&quot;</code>, select a regridding method (e.g. <code>method_remap = &quot;bilinear&quot;</code>), and provide a <code>target_grid</code> (a netCDF file containing the grid to which we want to downscale).</p>
+<blockquote>
+<p>💡 <strong>Note</strong>: <code>target_grid</code> is often the same as the source files used to load the observed data.</p>
+</blockquote>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a>dwn &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Interpolation&quot;</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a>                     <span class="dt">exp =</span> hcst,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a>                     <span class="dt">method_remap =</span> <span class="st">&quot;bilinear&quot;</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true"></a>                     <span class="dt">target_grid =</span> <span class="kw">paste0</span>(rean_path, <span class="st">&quot;t2m_201001.nc&quot;</span>))</span></code></pre></div>
+<p>You might see some warning messages related to the downscaling functionality - don’t worry, this is completely normal.</p>
+<p><code>c4h_downscale()</code> returns a list of <code>s2dv_cube</code> objects including the downscaled experimental (i.e. forecast or hindcast) and observational data. We can visualise the downscaled hindcast using <code>c4h_plot()</code>.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(dwn<span class="op">$</span>exp, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+<p>We can compare this to the observations. Now the hindcast spatial resolution has been increased.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(rean)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: The <em>Interpolation</em> method does not involve any bias adjustment, so we have simply increased the spatial resolution of data, without comparing any statistical relationships with the observed values. No new information (such as high-resolution observations) has been introduced, so the interpolation tends to smooth fields.</p>
+</blockquote>
+</div>
+<div id="method-2-interpolation-plus-bias-correction" class="section level3">
+<h3>Method 2: Interpolation plus bias correction</h3>
+<p>This method relies on an initial <em>interpolation</em>, as above.</p>
+<p>Following this, a bias adjustment of the interpolated values is performed at each grid cell. Bias adjustment techniques include simple bias correction, calibration or quantile mapping.</p>
+<ul>
+<li><p>The <strong>simple bias correction</strong> technique assumes the data is well approximated by a Gaussian distribution, and adjusts the mean and standard deviation of the forecast data to match that of the reference.</p></li>
+<li><p>The <strong>calibration</strong> (EVMOS — Equal Variance Matching of Observations and Simulations) technique similarly adjusts the mean and variance of the forecast to match that of the reference dataset. It also addresses a common problem in ensemble forecasts known as <strong>underdispersion</strong>, where the spread of ensemble members does not fully capture the uncertainty in the forecast. EVMOS corrects for this by inflating the ensemble spread so that the forecast probabilities are better calibrated — meaning that, for example, a forecast probability of 70% should correspond to the event occurring approximately 70% of the time.</p></li>
+<li><p>The <strong>quantile mapping</strong> approach may take several forms. A commonly used approach, particularly for bias correcting precipitation forecasts, is the Empirical Quantile Mapping (EQM) method, based on the empirical cumulative distribution functions (CDFs) of the forecast and reference data sets. The transfer function from the forecast CDF to the reference CDF is obtained to bias-correct the forecast data; this method can capture the average evolution of, and variability in, precipitation while adjusting all statistical moments.</p></li>
+</ul>
+<p>Let’s try using the <strong>Intbc</strong> method. Since we are downscaling temperature, let’s choose a bilinear interpolation and EVMOS. To use the <em>Intbc</em> method with gridded data, we select <code>downscale_function = &quot;Intbc&quot;</code>, select a regridding method (e.g. <code>method_remap = &quot;bilinear&quot;</code>), provide a <code>target_grid</code> (a netCDF file containing the grid to which we want to downscale), and select a bias correction method (e.g. <code>method_bc = &quot;evmos&quot;</code>).</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a>dwn &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Intbc&quot;</span>, <span class="dt">exp =</span> hcst, <span class="dt">obs =</span> rean,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a>                     <span class="dt">method_bc =</span> <span class="st">&quot;evmos&quot;</span>, <span class="dt">method_remap =</span> <span class="st">&quot;bilinear&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: You will now see even more warnings related to the downscaling - again, this is completely normal. In this case, it is because we are using a reanalysis dataset which contains NA values over the ocean.</p>
+</blockquote>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(dwn<span class="op">$</span>exp, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+<p>Note that now, by adjusting the data as well as simply interpolating it, we have managed to recapture some of the spatial variation in temperature seen in the observations.</p>
+</div>
+<div id="method-3-interpolation-plus-linear-regression" class="section level3">
+<h3>Method 3: Interpolation plus linear regression</h3>
+<p>This method relies on an initial <em>interpolation</em>, as above.</p>
+<p>Following this, a linear-regression with the interpolated values is fitted using the higher-resolution observations as predictands, and then applied with model data to correct the interpolated values. Possible methods of regression are basic and a nearest neighbour (or stencil) method.</p>
+<ul>
+<li><p>The <strong>basic method</strong> fits a linear regression at each grid cell using high resolution observations as predictands and the interpolated model data as predictor. The regression equation is applied to the interpolated model data to correct the interpolated values.</p></li>
+<li><p>The <strong>nearest neighbour method</strong> uses a local linear regression with the nine nearest neighbours as predictors and high-resolution observations as predictands. Instead of constructing a regression model using all nine predictors, principal component analysis is applied to the data of neighboring grids to reduce the dimension of the predictors. The linear regression model is then built using the principal components that explain 95% of the variance. The nearest neighbour method does not require a pre-interpolation process.</p></li>
+</ul>
+<p>We can now try the <strong>Intlr</strong> method. Let’s give a conservative regridding and basic linear interpolation a go. To use the <em>Intlr</em> method with gridded data, we select <code>downscale_function = &quot;Intlr&quot;</code>, select a regridding method (e.g. <code>method_remap = &quot;conservative&quot;</code>), provide a <code>target_grid</code> (a netCDF file containing the grid to which we want to downscale), and select a linear regression method (e.g. <code>method_lr = &quot;basic&quot;</code>). Suppose this time, we want to downscale the forecast rather than the hindcast - we can provide the forecast as <code>exp_cor</code> and the hindcast as <code>exp</code>.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true"></a>dwn &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Intlr&quot;</span>, <span class="dt">exp =</span> hcst, <span class="dt">obs =</span> rean,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true"></a>                     <span class="dt">exp_cor =</span> fcst,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true"></a>                     <span class="dt">method_lr =</span> <span class="st">&quot;basic&quot;</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true"></a>                     <span class="dt">method_remap =</span> <span class="st">&quot;con&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: In both the <strong>Intbc</strong> and <strong>Intlr</strong> methods, it is not required to specify the argument <code>target_grid</code>. This is because <code>c4h_downscale()</code> will extract this from the metadata of the high resolution <code>obs</code>. This is not the case with the <strong>Interpolation</strong> technique, which may be used without specifying <code>obs</code>, and so the <code>target_grid</code> argument is required.</p>
+</blockquote>
+<p>Again, we can visualise the downscaled data. Note that in this case, <code>dwn$exp</code> contains the downscaled forecast data (not the hindcast).</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(dwn<span class="op">$</span>exp, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+<div id="method-4-analogs" class="section level3">
+<h3>Method 4: Analogs</h3>
+<p>A Perfect Prognosis (PP) method based on the popular analog technique, which infers the downscaled forecast from a set of analog situations selected from daily historical observational data. The search of the analogous fields is performed using the Euclidean distance, which estimates the similarity between large-scale forecast fields and their counterparts from historical reanalysis data. This approach is also known outside the climate community as an implementation of the k-nearest neighbours (K-NNs) algorithm (James 2021), considering each grid point as a feature and getting a multioutput.</p>
+<p>The analogs method essentially matches observed large-scale atmospheric conditions (e.g., pressure patterns, temperature fields) with similar patterns simulated within the forecast. The high-resolution observed local climate associated with those patterns is then used as the downscaled climate data in the forecast. By default, only the first analog (i.e. the closest match) will be returned.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true"></a>dwn &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Analogs&quot;</span>, <span class="dt">exp =</span> hcst, <span class="dt">obs =</span> rean)</span></code></pre></div>
+<p>Plot the output.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(dwn<span class="op">$</span>exp, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="downscaling-to-point-locations" class="section level2">
+<h2>3. Downscaling to point locations</h2>
+<p>We can use the above methods to also downscale to point locations, rather than from a coarse grid to a fine grid.</p>
+<p>To do this, let’s load some station data.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true"></a>stat_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/stations/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true"></a>point_locs &lt;-<span class="st"> </span>clim4health<span class="op">::</span><span class="kw">c4h_load</span>(stat_path,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true"></a>                                    <span class="dt">ext =</span> <span class="st">&quot;csv&quot;</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true"></a>                                    <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true"></a>                                    <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true"></a>                                    <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true"></a>                                    <span class="dt">variable =</span> <span class="st">&quot;temp_mean&quot;</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true"></a><span class="co"># use c4h_time to obtain monthly data</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true"></a>point_locs &lt;-<span class="st"> </span><span class="kw">c4h_time</span>(point_locs, <span class="dt">time_aggregation =</span> <span class="st">&quot;monthly&quot;</span>, <span class="dt">dim_aggregation =</span> <span class="st">&quot;sdate&quot;</span>)</span></code></pre></div>
+<p>To downscale to point locations, we need to provide <code>points</code>, a named list of latitudes and longitudes. <code>c4h_load</code> has already saved these in the attribute <code>location</code>. We also need to provide the <code>method_point_interp</code> argument to <code>c4h_downscale()</code>.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true"></a>points &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">latitude  =</span> point_locs<span class="op">$</span>attrs<span class="op">$</span>location<span class="op">$</span>latitude,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true"></a>               <span class="dt">longitude =</span> point_locs<span class="op">$</span>attrs<span class="op">$</span>location<span class="op">$</span>longitude)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true"></a>dwn &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Interpolation&quot;</span>, <span class="dt">exp =</span> hcst,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true"></a>                     <span class="dt">points =</span> points, <span class="dt">method_point_interp =</span> <span class="st">&quot;bilinear&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: In the case of point downscaling, if using <code>Intbc</code> or <code>Intlr</code> both <code>exp</code> and <code>obs</code> will be downscaled to the location of the points, and only regular gridded data is allowed as input for <code>exp</code>/<code>obs</code>.</p>
+</blockquote>
+<p>Let’s plot the output of this downscaling.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(dwn<span class="op">$</span>exp, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>, <span class="dt">boundaries =</span> <span class="st">&quot;countries&quot;</span>)</span></code></pre></div>
+<p>We could also apply an <code>Intbc</code> or <code>Intlr</code> downscaling to point locations. For example:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true"></a>dwn &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Intbc&quot;</span>, <span class="dt">exp =</span> hcst, <span class="dt">obs =</span> rean,</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true"></a>                     <span class="dt">points =</span> points, <span class="dt">method_point_interp =</span> <span class="st">&quot;bilinear&quot;</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true"></a>                     <span class="dt">method_bc =</span> <span class="st">&quot;evmos&quot;</span>)</span></code></pre></div>
+</div>
+<div id="calibration" class="section level2">
+<h2>4. Calibration</h2>
+<p>We can also calibrate climate data (this is similar to downscaling, but we will use calibration to refer to the bias adjustment of polygon, or areal, data). In this case there is then no interpolation step as we do not need to regrid the data. Instead, data are compared for each spatial region instead of by grid cell.</p>
+<p>First, let’s aggregate the gridded data to polygons.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true"></a><span class="kw">library</span>(sf)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true"></a><span class="co"># Region municipalities</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true"></a>munip_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;areas&quot;</span>, <span class="st">&quot;munip_vallecauca.gpkg&quot;</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true"></a>                        <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true"></a>munip &lt;-<span class="st"> </span><span class="kw">read_sf</span>(munip_path)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true"></a>hcst_aggr &lt;-<span class="st"> </span><span class="kw">c4h_space</span>(hcst, munip)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true"></a>rean_aggr &lt;-<span class="st"> </span><span class="kw">c4h_space</span>(rean, munip)</span></code></pre></div>
+<p>Now we can use <code>c4h_downscale()</code> to calibrate the polygon data.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true"></a>cal &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="st">&quot;Intbc&quot;</span>, <span class="dt">exp =</span> hcst_aggr, <span class="dt">obs =</span> rean_aggr,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true"></a>                     <span class="dt">method_bc =</span> <span class="st">&quot;bias&quot;</span>)</span></code></pre></div>
+<p>We can plot the raw hindcast data, the calibrated hindcast data, and the observations. To plot the data using <code>boundaries = &quot;countries&quot;</code>, you must have the suggested package <code>spData</code> installed.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(hcst_aggr, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>, <span class="dt">boundaries =</span> <span class="st">&quot;countries&quot;</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true"></a><span class="kw">c4h_plot</span>(cal<span class="op">$</span>exp,   <span class="dt">ensemble =</span> <span class="ot">TRUE</span>, <span class="dt">boundaries =</span> <span class="st">&quot;countries&quot;</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true"></a><span class="kw">c4h_plot</span>(rean_aggr, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>, <span class="dt">boundaries =</span> <span class="st">&quot;countries&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>💡 <strong>Note</strong>: In this case, because we have only used 3 years of data, there was not enough information to calibrate the data and only NA values were returned for the calibrated output.</p>
+</blockquote>
+</div>
+<div id="considerations-for-downscaling-common-variables" class="section level2">
+<h2>5. Considerations for downscaling common variables</h2>
+<p>The choice of parameters for your downscaling is important, and can vary between different variables!</p>
+<div id="interpolation-based-methods" class="section level4">
+<h4>Interpolation-based methods</h4>
+<ul>
+<li><p>Bilinear interpolation smoothes the data field, resulting in reduced maxima and increased minima - if you are interested in extremes this may not be the most appropriate method.</p></li>
+<li><p>Bicubic interpolation may result in values outside the range of the original data; for some variables (e.g. temperature) this is acceptable, but for others (e.g. precipitation, which cannot take values below zero) this is not.</p></li>
+</ul>
+</div>
+<div id="specific-recommendations-for-precipitation-downscaling" class="section level4">
+<h4>Specific recommendations for precipitation downscaling</h4>
+<ul>
+<li><p>If you are interested in downscaling precipitation, it is important to choose a regridding method that preserves the total amount of precipitation. <strong>We therefore recommend using the <em>conservative</em> remapping within the <code>Interpolation</code>, <code>Intbc</code>, and <code>Intlr</code> downscaling methods.</strong></p></li>
+<li><p>Similarly, precipitation cannot be assumed to follow an approximately Gaussian (normal) distribution (as many values will be 0, and no values below this). <strong>Therefore we do not recommend the simple bias correction method.</strong></p></li>
+<li><p><code>quantile_mapping</code> bias correction may be most appropriate in the case of precipitation. For precipitation downscaling, you could also apply the argument <code>wet.day = TRUE</code>, which attempts to equalise the fraction of days with precipitation between <code>obs</code> and <code>exp</code> - in this case, the empirical probability of nonzero observations is found (<code>obs$data&gt;0</code>) and the corresponding value in <code>exp</code> becomes a threshold below which all values are set to zero.</p></li>
+</ul>
+</div>
+<div id="general-recommendations" class="section level4">
+<h4>General recommendations</h4>
+<p>⚠️ When using the Analogs method, use daily data (not monthly) to search for the closest matches.</p>
+<p><strong>You need at least 20 years of data to perform a robust statistical downscaling.</strong> The longer the timeseries available, the better. This can result in a heavier computational cost, but more robust relations between <code>obs</code> and <code>exp</code>.</p>
+</div>
+</div>
+<div id="parameter-selection" class="section level2">
+<h2>Parameter selection</h2>
+<p><code>c4h_downscale()</code> has many optional parameters. The diagram below can be used as a guide to select the appropriate parameters, depending on the <code>downscale_function</code> chosen and the type of data being downscaled (gridded, point, polygon). Not all arguments are shown!</p>
+<p>In particular, we note one final optional parameter, <code>loocv</code> (leave-one-out cross-validation). The default of this parameter is <code>TRUE</code>, which is generally recommended when downscaling hindcast data (i.e. when <code>exp_cor</code> is <code>NULL</code>). In the case of <code>loocv = TRUE</code>, when applying the bias correction or building the regression model for a given year, the corresponding values from that year are removed. When downscaling forecast data (i.e. <code>exp_cor</code> is not <code>NULL</code>), this may be set to <code>FALSE</code>.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

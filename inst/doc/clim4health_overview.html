@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>clim4health overview</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>// Hide empty <a> tag within highlighted CodeBlock for screen reader accessibility (see https://github.com/jgm/pandoc/issues/6352#issuecomment-626106786) -->
+// v0.0.1
+// Written by JooYoung Seo (jooyoung@psu.edu) and Atsushi Yasumoto on June 1st, 2020.
+
+document.addEventListener('DOMContentLoaded', function() {
+  const codeList = document.getElementsByClassName("sourceCode");
+  for (var i = 0; i < codeList.length; i++) {
+    var linkList = codeList[i].getElementsByTagName('a');
+    for (var j = 0; j < linkList.length; j++) {
+      if (linkList[j].innerHTML === "") {
+        linkList[j].setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+});
+</script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">clim4health overview</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview">Overview</a>
+<ul>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#data-requirements">Data requirements</a></li>
+<li><a href="#clim4health-structure">clim4health structure</a>
+<ul>
+<li><a href="#obtain-input-data">1. Obtain input data</a></li>
+<li><a href="#transform-and-process-the-data">2. Transform and process the data</a></li>
+<li><a href="#prepare-outputs">3. Prepare outputs</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#clim4health-workflow">clim4health workflow</a>
+<ul>
+<li><a href="#loading-inspecting-and-preprocessing-data">1. Loading, inspecting, and preprocessing data</a>
+<ul>
+<li><a href="#dataset-description">Dataset description</a></li>
+<li><a href="#data-preprocessing">Data preprocessing</a></li>
+<li><a href="#plot-the-raw-data">Plot the raw data</a></li>
+</ul></li>
+<li><a href="#processing-the-data">2. Processing the data</a>
+<ul>
+<li><a href="#spatial-aggregation">Spatial aggregation</a></li>
+<li><a href="#downscaling">Downscaling</a></li>
+<li><a href="#verification-and-postprocessing">Verification and postprocessing</a></li>
+<li><a href="#masking-data">Masking data</a></li>
+<li><a href="#aggregating-data-temporally">Aggregating data temporally</a></li>
+<li><a href="#collapsing-data-across-a-dimension">Collapsing data across a dimension</a></li>
+</ul></li>
+<li><a href="#outputting-the-data">3. Outputting the data</a>
+<ul>
+<li><a href="#convert-data-from-an-s2dv_cube-to-a-different-data-type">Convert data from an s2dv_cube to a different data type</a></li>
+<li><a href="#save-the-data">Save the data</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+
+<div id="overview" class="section level1">
+<h1>Overview</h1>
+<p><strong>clim4health</strong> is an R package designed to load, transform, process, plot, and save climate data. It is specifically designed for use in downscaling and verification of seasonal forecast data.</p>
+<p>The <strong>clim4health</strong> package is intended for use with other packages developed within the <a href="https://www.harmonize-tools.org/">HARMONIZE</a> project, to spatially and temporally harmonize multiple sources of data for use in health impact studies.</p>
+<p>This vignette provides an overview of the <strong>clim4health</strong> package methodology, the core functions, and a simple example workflow using real data. It deals with climate data in multidimensional arrays called <em>s2dv_cubes</em> (see the <code>clim4health_s2dv_cubes</code> vignette for more details). More complex use cases and examples are described in other vignettes (<code>clim4health_downscaling</code> regarding downscaling methodologies and <code>clim4health_verification</code> regarding the verification methodologies in <strong>clim4health</strong>). Terms are defined in the glossary in the vignette <code>clim4health_glossary</code>.</p>
+<div id="installation" class="section level2">
+<h2>Installation</h2>
+<p>You can install <strong>clim4health</strong> directly from CRAN or download the development version:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="co"># Install from CRAN</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a><span class="kw">install.packages</span>(<span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true"></a><span class="co"># Get the development version from Gitlab</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true"></a>devtools<span class="op">::</span><span class="kw">install_git</span>(<span class="st">&#39;https://earth.bsc.es/gitlab/ghr/clim4health.git&#39;</span>)</span></code></pre></div>
+<p>Once the package is installed, you can load it into your R session using <code>library(clim4health)</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a><span class="kw">library</span>(clim4health)</span></code></pre></div>
+<p>Vignettes loaded in the package can be accessed in R by typing <code>vignette(&quot;vignettename&quot;)</code> (e.g., <code>vignette(&quot;clim4health_overview&quot;)</code>).</p>
+</div>
+<div id="data-requirements" class="section level2">
+<h2>Data requirements</h2>
+<p><strong>clim4health</strong> can load and transform climate data from the Copernicus Climate Data Store (<a href="https://cds.climate.copernicus.eu/">CDS</a>). Specifically, it can currently load hourly, daily, or monthly <em>reanalysis</em> on single levels (ERA5 and ERA5-Land), as well as seasonal forecast monthly statistics on single levels. <strong>clim4health</strong> provides the option to download this data directly from the CDS.</p>
+<p>Additionally, <strong>clim4health</strong> is able to load climate data stored in a csv format (for example, weather station data). The data should have a column for the date, as well as a column or columns containing variable values. However, given the variety of formats used to store climate data in csv files, the user may need to either reformat the data before using clim4health’s load function, or follow the guide for formatting data into an s2dv_cube object (see the <code>clim4health_s2dv_cubes</code> vignette for more information and a worked example).</p>
+</div>
+<div id="clim4health-structure" class="section level2">
+<h2>clim4health structure</h2>
+<div class="figure" style="text-align: center">
+<img src="data:text/html; charset=utf-8;charset=utf-8,%0A%0A%0A%0A%0A%0A%3C%21DOCTYPE%20html%3E%0A%3Chtml%20class%3D%22gl%2Dsystem%20ui%2Dneutral%20with%2Dtop%2Dbar%20with%2Dheader%20%22%20lang%3D%22en%22%3E%0A%3Chead%20prefix%3D%22og%3A%20http%3A%2F%2Fogp%2Eme%2Fns%23%22%3E%0A%3Cmeta%20charset%3D%22utf%2D8%22%3E%0A%3Cmeta%20content%3D%22IE%3Dedge%22%20http%2Dequiv%3D%22X%2DUA%2DCompatible%22%3E%0A%3Cmeta%20content%3D%22width%3Ddevice%2Dwidth%2C%20initial%2Dscale%3D1%22%20name%3D%22viewport%22%3E%0A%3Ctitle%3Einst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%20%C2%B7%20main%20%C2%B7%20Global%20Health%20Resilience%20%2F%20clim4health%20%C2%B7%20GitLab%3C%2Ftitle%3E%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0Awindow%2Egon%3D%7B%7D%3Bgon%2Eapi%5Fversion%3D%22v4%22%3Bgon%2Edefault%5Favatar%5Furl%3D%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fassets%2Fno%5Favatar%2D849f9c04a3a0d0cea2424ae97b27447dc64a7dbfae83c036c45b403392f0e8ba%2Epng%22%3Bgon%2Emax%5Ffile%5Fsize%3D10%3Bgon%2Easset%5Fhost%3Dnull%3Bgon%2Ewebpack%5Fpublic%5Fpath%3D%22%2Fassets%2Fwebpack%2F%22%3Bgon%2Erelative%5Furl%5Froot%3D%22%22%3Bgon%2Euser%5Fcolor%5Fmode%3D%22gl%2Dsystem%22%3Bgon%2Euser%5Fcolor%5Fscheme%3D%22white%22%3Bgon%2Emarkdown%5Fsurround%5Fselection%3Dnull%3Bgon%2Emarkdown%5Fautomatic%5Flists%3Dnull%3Bgon%2Emarkdown%5Fmaintain%5Findentation%3Dnull%3Bgon%2Emath%5Frendering%5Flimits%5Fenabled%3Dtrue%3Bgon%2Erecaptcha%5Fapi%5Fserver%5Furl%3D%22https%3A%2F%2Fwww%2Erecaptcha%2Enet%2Frecaptcha%2Fapi%2Ejs%22%3Bgon%2Erecaptcha%5Fsitekey%3D%226LfzEa8UAAAAAMKb1LNzCb1M8%2DWdRl%5FMjaKJnaCY%22%3Bgon%2Egitlab%5Furl%3D%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%22%3Bgon%2Epromo%5Furl%3D%22https%3A%2F%2Fabout%2Egitlab%2Ecom%22%3Bgon%2Eforum%5Furl%3D%22https%3A%2F%2Fforum%2Egitlab%2Ecom%22%3Bgon%2Edocs%5Furl%3D%22https%3A%2F%2Fdocs%2Egitlab%2Ecom%22%3Bgon%2Erevision%3D%22527e88bdddb%22%3Bgon%2Efeature%5Fcategory%3D%22source%5Fcode%5Fmanagement%22%3Bgon%2Egitlab%5Flogo%3D%22%2Fassets%2Fgitlab%5Flogo%2D2957169c8ef64c58616a1ac3f4fc626e8a35ce4eb3ed31bb0d873712f2a041a0%2Epng%22%3Bgon%2Esecure%3Dtrue%3Bgon%2Esprite%5Ficons%3D%22%2Fassets%2Ficons%2D62cd41f10569bb5050df02409792752f47c042aa91f8d59f11b48b79e724f90d%2Esvg%22%3Bgon%2Esprite%5Ffile%5Ficons%3D%22%2Fassets%2Ffile%5Ficons%2Ffile%5Ficons%2D88a95467170997d6a4052c781684c8250847147987090747773c1ee27c513c5f%2Esvg%22%3Bgon%2Eemoji%5Fsprites%5Fcss%5Fpath%3D%22%2Fassets%2Femoji%5Fsprites%2Dbd26211944b9d072037ec97cb138f1a52cd03ef185cd38b8d1fcc963245199a1%2Ecss%22%3Bgon%2Eemoji%5Fbackend%5Fversion%3D4%3Bgon%2Egridstack%5Fcss%5Fpath%3D%22%2Fassets%2Flazy%5Fbundles%2Fgridstack%2Df42069e5c7b1542688660592b48f2cbd86e26b77030efd195d124dbd8fe64434%2Ecss%22%3Bgon%2Etest%5Fenv%3Dfalse%3Bgon%2Edisable%5Fanimations%3Dfalse%3Bgon%2Esuggested%5Flabel%5Fcolors%3D%7B%22%23cc338b%22%3A%22Magenta%2Dpink%22%2C%22%23dc143c%22%3A%22Crimson%22%2C%22%23c21e56%22%3A%22Rose%20red%22%2C%22%23cd5b45%22%3A%22Dark%20coral%22%2C%22%23ed9121%22%3A%22Carrot%20orange%22%2C%22%23eee600%22%3A%22Titanium%20yellow%22%2C%22%23009966%22%3A%22Green%2Dcyan%22%2C%22%238fbc8f%22%3A%22Dark%20sea%20green%22%2C%22%236699cc%22%3A%22Blue%2Dgray%22%2C%22%23e6e6fa%22%3A%22Lavender%22%2C%22%239400d3%22%3A%22Dark%20violet%22%2C%22%23330066%22%3A%22Deep%20violet%22%2C%22%2336454f%22%3A%22Charcoal%20grey%22%2C%22%23808080%22%3A%22Gray%22%7D%3Bgon%2Efirst%5Fday%5Fof%5Fweek%3D1%3Bgon%2Etime%5Fdisplay%5Frelative%3Dtrue%3Bgon%2Etime%5Fdisplay%5Fformat%3D0%3Bgon%2Eee%3Dtrue%3Bgon%2Ejh%3Dfalse%3Bgon%2Edot%5Fcom%3Dfalse%3Bgon%2Euf%5Ferror%5Fprefix%3D%22UF%22%3Bgon%2Epat%5Fprefix%3D%22%22%3Bgon%2Ekeyboard%5Fshortcuts%5Fenabled%3Dtrue%3Bgon%2Ediagramsnet%5Furl%3D%22https%3A%2F%2Fembed%2Ediagrams%2Enet%22%3Bgon%2Efeatures%3D%7B%22uiForOrganizations%22%3Afalse%2C%22organizationSwitching%22%3Afalse%2C%22findAndReplace%22%3Afalse%2C%22removeMonitorMetrics%22%3Atrue%2C%22workItemViewForIssues%22%3Atrue%2C%22mergeRequestDashboard%22%3Atrue%2C%22newProjectCreationForm%22%3Afalse%2C%22workItemsClientSideBoards%22%3Afalse%2C%22glqlWorkItems%22%3Afalse%2C%22glqlAggregation%22%3Afalse%2C%22glqlTypescript%22%3Afalse%2C%22whatsNewFeaturedCarousel%22%3Atrue%2C%22extensibleReferenceFilters%22%3Afalse%2C%22paneledView%22%3Afalse%2C%22disallowImmediateDeletion%22%3Afalse%2C%22projectStudioEnabled%22%3Afalse%2C%22duoChatDynamicDimension%22%3Atrue%2C%22advancedContextResolver%22%3Atrue%2C%22vulnerabilityReportTypeScannerFilter%22%3Atrue%2C%22inlineBlame%22%3Afalse%2C%22directoryCodeDropdownUpdates%22%3Atrue%2C%22repositoryFileTreeBrowser%22%3Afalse%2C%22repositoryLockInformation%22%3Afalse%7D%3Bgon%2Eroadmap%5Fepics%5Flimit%3D1000%3Bgon%2Elicensed%5Ffeatures%3D%7B%22remoteDevelopment%22%3Afalse%7D%3B%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0Aconst%20root%20%3D%20document%2EdocumentElement%3B%0Aif%20%28window%2EmatchMedia%28%27%28prefers%2Dcolor%2Dscheme%3A%20dark%29%27%29%2Ematches%29%20%7B%0A%20%20root%2EclassList%2Eadd%28%27gl%2Ddark%27%29%3B%0A%7D%0A%0Awindow%2EmatchMedia%28%27%28prefers%2Dcolor%2Dscheme%3A%20dark%29%27%29%2EaddEventListener%28%27change%27%2C%20%28e%29%20%3D%3E%20%7B%0A%20%20if%20%28e%2Ematches%29%20%7B%0A%20%20%20%20root%2EclassList%2Eadd%28%27gl%2Ddark%27%29%3B%0A%20%20%7D%20else%20%7B%0A%20%20%20%20root%2EclassList%2Eremove%28%27gl%2Ddark%27%29%3B%0A%20%20%7D%0A%7D%29%3B%0A%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0Avar%20gl%20%3D%20window%2Egl%20%7C%7C%20%7B%7D%3B%0Agl%2Estartup%5Fcalls%20%3D%20%7B%22%2Fghr%2Fclim4health%2F%2D%2Fblob%2Fmain%2Finst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%3Fformat%3Djson%5Cu0026ref%5Ftype%3Dheads%5Cu0026viewer%3Drich%22%3A%7B%7D%7D%3B%0Agl%2Estartup%5Fgraphql%5Fcalls%20%3D%20%5B%7B%22query%22%3A%22query%20getBlobInfo%28%5Cn%20%20%24projectPath%3A%20ID%21%5Cn%20%20%24filePath%3A%20%5BString%21%5D%21%5Cn%20%20%24ref%3A%20String%21%5Cn%20%20%24refType%3A%20RefType%5Cn%20%20%24shouldFetchRawText%3A%20Boolean%21%5Cn%29%20%7B%5Cn%20%20project%28fullPath%3A%20%24projectPath%29%20%7B%5Cn%20%20%20%20%5F%5Ftypename%5Cn%20%20%20%20id%5Cn%20%20%20%20repository%20%7B%5Cn%20%20%20%20%20%20%5F%5Ftypename%5Cn%20%20%20%20%20%20empty%5Cn%20%20%20%20%20%20blobs%28paths%3A%20%24filePath%2C%20ref%3A%20%24ref%2C%20refType%3A%20%24refType%29%20%7B%5Cn%20%20%20%20%20%20%20%20%5F%5Ftypename%5Cn%20%20%20%20%20%20%20%20nodes%20%7B%5Cn%20%20%20%20%20%20%20%20%20%20%5F%5Ftypename%5Cn%20%20%20%20%20%20%20%20%20%20id%5Cn%20%20%20%20%20%20%20%20%20%20webPath%5Cn%20%20%20%20%20%20%20%20%20%20name%5Cn%20%20%20%20%20%20%20%20%20%20size%5Cn%20%20%20%20%20%20%20%20%20%20rawSize%5Cn%20%20%20%20%20%20%20%20%20%20rawTextBlob%20%40include%28if%3A%20%24shouldFetchRawText%29%5Cn%20%20%20%20%20%20%20%20%20%20fileType%5Cn%20%20%20%20%20%20%20%20%20%20language%5Cn%20%20%20%20%20%20%20%20%20%20path%5Cn%20%20%20%20%20%20%20%20%20%20blamePath%5Cn%20%20%20%20%20%20%20%20%20%20editBlobPath%5Cn%20%20%20%20%20%20%20%20%20%20gitpodBlobUrl%5Cn%20%20%20%20%20%20%20%20%20%20ideEditPath%5Cn%20%20%20%20%20%20%20%20%20%20forkAndEditPath%5Cn%20%20%20%20%20%20%20%20%20%20ideForkAndEditPath%5Cn%20%20%20%20%20%20%20%20%20%20codeNavigationPath%5Cn%20%20%20%20%20%20%20%20%20%20projectBlobPathRoot%5Cn%20%20%20%20%20%20%20%20%20%20forkAndViewPath%5Cn%20%20%20%20%20%20%20%20%20%20environmentFormattedExternalUrl%5Cn%20%20%20%20%20%20%20%20%20%20environmentExternalUrlForRouteMap%5Cn%20%20%20%20%20%20%20%20%20%20canModifyBlob%5Cn%20%20%20%20%20%20%20%20%20%20canModifyBlobWithWebIde%5Cn%20%20%20%20%20%20%20%20%20%20canCurrentUserPushToBranch%5Cn%20%20%20%20%20%20%20%20%20%20archived%5Cn%20%20%20%20%20%20%20%20%20%20storedExternally%5Cn%20%20%20%20%20%20%20%20%20%20externalStorage%5Cn%20%20%20%20%20%20%20%20%20%20externalStorageUrl%5Cn%20%20%20%20%20%20%20%20%20%20rawPath%5Cn%20%20%20%20%20%20%20%20%20%20replacePath%5Cn%20%20%20%20%20%20%20%20%20%20pipelineEditorPath%5Cn%20%20%20%20%20%20%20%20%20%20simpleViewer%20%7B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20fileType%5Cn%20%20%20%20%20%20%20%20%20%20%20%20tooLarge%5Cn%20%20%20%20%20%20%20%20%20%20%20%20type%5Cn%20%20%20%20%20%20%20%20%20%20%20%20renderError%5Cn%20%20%20%20%20%20%20%20%20%20%7D%5Cn%20%20%20%20%20%20%20%20%20%20richViewer%20%7B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20fileType%5Cn%20%20%20%20%20%20%20%20%20%20%20%20tooLarge%5Cn%20%20%20%20%20%20%20%20%20%20%20%20type%5Cn%20%20%20%20%20%20%20%20%20%20%20%20renderError%5Cn%20%20%20%20%20%20%20%20%20%20%7D%5Cn%20%20%20%20%20%20%20%20%7D%5Cn%20%20%20%20%20%20%7D%5Cn%20%20%20%20%7D%5Cn%20%20%7D%5Cn%7D%5Cn%22%2C%22variables%22%3A%7B%22projectPath%22%3A%22ghr%2Fclim4health%22%2C%22ref%22%3A%22main%22%2C%22refType%22%3A%22HEADS%22%2C%22filePath%22%3A%22inst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%22%2C%22shouldFetchRawText%22%3Afalse%7D%7D%5D%3B%0A%0Aif%20%28gl%2Estartup%5Fcalls%20%26%26%20window%2Efetch%29%20%7B%0A%20%20Object%2Ekeys%28gl%2Estartup%5Fcalls%29%2EforEach%28apiCall%20%3D%3E%20%7B%0A%20%20%20gl%2Estartup%5Fcalls%5BapiCall%5D%20%3D%20%7B%0A%20%20%20%20%20%20fetchCall%3A%20fetch%28apiCall%2C%20%7B%0A%20%20%20%20%20%20%20%20%2F%2F%20Emulate%20XHR%20for%20Rails%20AJAX%20request%20checks%0A%20%20%20%20%20%20%20%20headers%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%27X%2DRequested%2DWith%27%3A%20%27XMLHttpRequest%27%0A%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%2F%2F%20fetch%20won%E2%80%99t%20send%20cookies%20in%20older%20browsers%2C%20unless%20you%20set%20the%20credentials%20init%20option%2E%0A%20%20%20%20%20%20%20%20%2F%2F%20We%20set%20to%20%60same%2Dorigin%60%20which%20is%20default%20value%20in%20modern%20browsers%2E%0A%20%20%20%20%20%20%20%20%2F%2F%20See%20https%3A%2F%2Fgithub%2Ecom%2Fwhatwg%2Ffetch%2Fpull%2F585%20for%20more%20information%2E%0A%20%20%20%20%20%20%20%20credentials%3A%20%27same%2Dorigin%27%0A%20%20%20%20%20%20%7D%29%0A%20%20%20%20%7D%3B%0A%20%20%7D%29%3B%0A%7D%0Aif%20%28gl%2Estartup%5Fgraphql%5Fcalls%20%26%26%20window%2Efetch%29%20%7B%0A%20%20const%20headers%20%3D%20%7B%22X%2DCSRF%2DToken%22%3A%22D%5FWSbePIKLc9OH0zDOwMydmhtKkryiMCr31%2DkXxQqxsByUSDuc3D6dw4XtBn9i6KpmVrLGzHpTPQ6NO8i388HQ%22%2C%22x%2Dgitlab%2Dfeature%2Dcategory%22%3A%22source%5Fcode%5Fmanagement%22%7D%3B%0A%20%20const%20url%20%3D%20%60https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fapi%2Fgraphql%60%0A%0A%20%20const%20opts%20%3D%20%7B%0A%20%20%20%20method%3A%20%22POST%22%2C%0A%20%20%20%20headers%3A%20%7B%0A%20%20%20%20%20%20%22Content%2DType%22%3A%20%22application%2Fjson%22%2C%0A%20%20%20%20%20%20%2E%2E%2Eheaders%2C%0A%20%20%20%20%7D%0A%20%20%7D%3B%0A%0A%20%20gl%2Estartup%5Fgraphql%5Fcalls%20%3D%20gl%2Estartup%5Fgraphql%5Fcalls%2Emap%28call%20%3D%3E%20%28%7B%0A%20%20%20%20%2E%2E%2Ecall%2C%0A%20%20%20%20fetchCall%3A%20fetch%28url%2C%20%7B%0A%20%20%20%20%20%20%2E%2E%2Eopts%2C%0A%20%20%20%20%20%20credentials%3A%20%27same%2Dorigin%27%2C%0A%20%20%20%20%20%20body%3A%20JSON%2Estringify%28call%29%0A%20%20%20%20%7D%29%0A%20%20%7D%29%29%0A%7D%0A%0A%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%0A%3Clink%20rel%3D%22prefetch%22%20href%3D%22%2Fassets%2Fwebpack%2Fmonaco%2E2f50fc5f%2Echunk%2Ejs%22%3E%0A%0A%3Cmeta%20content%3D%22light%20dark%22%20name%3D%22color%2Dscheme%22%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fapplication%2D1d952d208d723bdf3130c71408c541e737f5d985ea472b98119c5fcbade45d06%2Ecss%22%20media%3D%22%28prefers%2Dcolor%2Dscheme%3A%20light%29%22%20%2F%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fapplication%5Fdark%2Deaac116bc0869ef40a835435348389dfa9fb14a3955dfac30643b4ac072e4e20%2Ecss%22%20media%3D%22%28prefers%2Dcolor%2Dscheme%3A%20dark%29%22%20%2F%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fpage%5Fbundles%2Ftree%2Dde37a87efbd3b86ea4f7b8e62b0941d57912224448e15b3bec548aaf8a08aac3%2Ecss%22%20%2F%3E%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fpage%5Fbundles%2Fprojects%2D9af221476a8864ce1a6f12121689b12350aae0803d7d688e242bed15d497fe63%2Ecss%22%20%2F%3E%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fpage%5Fbundles%2Fcommit%5Fdescription%2D9e7efe20f0cef17d0606edabfad0418e9eb224aaeaa2dae32c817060fa60abcc%2Ecss%22%20%2F%3E%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fpage%5Fbundles%2Fwork%5Fitems%2Ddd1282f317752aae038ad9ba41ea791b97bc5935f9e8a307cb57754a5b80a5e1%2Ecss%22%20%2F%3E%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fpage%5Fbundles%2Fnotes%5Fshared%2De9c90e23c973dff1f421a3e73a36e9dcfe6a577b45b06811a3efb6c2b8ac65eb%2Ecss%22%20%2F%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fapplication%5Futilities%2De3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855%2Ecss%22%20media%3D%22%28prefers%2Dcolor%2Dscheme%3A%20light%29%22%20%2F%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fapplication%5Futilities%5Fdark%2De3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855%2Ecss%22%20media%3D%22%28prefers%2Dcolor%2Dscheme%3A%20dark%29%22%20%2F%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Ftailwind%2D651b141a530868d7418289aaa82e84407f87b69017ea240d96c07f10efa8cbdf%2Ecss%22%20%2F%3E%0A%0A%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Ffonts%2Ddeb7ad1d55ca77c0172d8538d53442af63604ff490c74acc2859db295c125bdb%2Ecss%22%20%2F%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fhighlight%2Fthemes%2Fwhite%2Df9894e9bc9414456158c25fb1a2f853ace8855b6a40b2b43001d20fb651b5512%2Ecss%22%20media%3D%22%28prefers%2Dcolor%2Dscheme%3A%20light%29%22%20%2F%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22%2Fassets%2Fhighlight%2Fthemes%2Fdark%2D67ac54fe266c37b22ddc8f582d52a80540d5747ea91a851778a772440fab2aac%2Ecss%22%20media%3D%22%28prefers%2Dcolor%2Dscheme%3A%20dark%29%22%20%2F%3E%0A%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fruntime%2E68b399a8%2Ebundle%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fmain%2E030bafc7%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Ftracker%2E85adcc5f%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0Awindow%2EsnowplowOptions%20%3D%20%7B%22namespace%22%3A%22gl%22%2C%22hostname%22%3A%22gitlab%2Eearth%2Ebsc%2Ees%3A443%22%2C%22postPath%22%3A%22%2F%2D%2Fcollect%5Fevents%22%2C%22forceSecureTracker%22%3Atrue%2C%22appId%22%3A%22gitlab%5Fsm%22%7D%0A%0Agl%20%3D%20window%2Egl%20%7C%7C%20%7B%7D%3B%0Agl%2EsnowplowStandardContext%20%3D%20%7B%22schema%22%3A%22iglu%3Acom%2Egitlab%2Fgitlab%5Fstandard%2Fjsonschema%2F1%2D1%2D7%22%2C%22data%22%3A%7B%22environment%22%3A%22self%2Dmanaged%22%2C%22source%22%3A%22gitlab%2Drails%22%2C%22correlation%5Fid%22%3A%2201KVZBYVGM409HC4A4D4FJVAWF%22%2C%22plan%22%3A%22free%22%2C%22extra%22%3A%7B%7D%2C%22user%5Fid%22%3Anull%2C%22global%5Fuser%5Fid%22%3Anull%2C%22user%5Ftype%22%3Anull%2C%22is%5Fgitlab%5Fteam%5Fmember%22%3Anull%2C%22namespace%5Fid%22%3A1558%2C%22ultimate%5Fparent%5Fnamespace%5Fid%22%3A1558%2C%22project%5Fid%22%3A1708%2C%22feature%5Fenabled%5Fby%5Fnamespace%5Fids%22%3Anull%2C%22realm%22%3A%22self%2Dmanaged%22%2C%22instance%5Fid%22%3A%2231e871b3%2D9b44%2D4427%2D89fe%2D811dbc70ea91%22%2C%22unique%5Finstance%5Fid%22%3A%226540b568%2D041c%2D5dfe%2D9776%2Db0e44a7eca41%22%2C%22host%5Fname%22%3A%22gitlab%2Eearth%2Ebsc%2Ees%22%2C%22instance%5Fversion%22%3A%2218%2E4%2E2%22%2C%22context%5Fgenerated%5Fat%22%3A%222026%2D06%2D25T14%3A26%3A59%2E213%2B02%3A00%22%7D%7D%0Agl%2EsnowplowPseudonymizedPageUrl%20%3D%20%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fnamespace1558%2Fproject1708%2F%2D%2Fblob%2F%3Arepository%5Fpath%3Fref%5Ftype%3Dmasked%5Fref%5Ftype%22%3B%0Agl%2EmaskedDefaultReferrerUrl%20%3D%20null%3B%0Agl%2Ega4MeasurementId%20%3D%20%27G%2DENFH3X7M5Y%27%3B%0Agl%2EduoEvents%20%3D%20%5B%22ai%5Fquestion%5Fcategory%22%2C%22perform%5Fcompletion%5Fworker%22%2C%22process%5Fgitlab%5Fduo%5Fquestion%22%2C%22ai%5Fresponse%5Ftime%22%2C%22click%5Fpurchase%5Fseats%5Fbutton%5Fgroup%5Fduo%5Fpro%5Fhome%5Fpage%22%2C%22default%5Fanswer%22%2C%22detected%5Fhigh%5Fcomment%5Ftemperature%22%2C%22detected%5Frepeated%5Fhigh%5Fcomment%5Ftemperature%22%2C%22error%5Fanswer%22%2C%22execute%5Fllm%5Fmethod%22%2C%22finish%5Fduo%5Fworkflow%5Fexecution%22%2C%22forced%5Fhigh%5Ftemperature%5Fcommenting%22%2C%22i%5Fquickactions%5Fq%22%2C%22request%5Fask%5Fhelp%22%2C%22request%5Fduo%5Fchat%5Fresponse%22%2C%22requested%5Fcomment%5Ftemperature%22%2C%22retry%5Fduo%5Fworkflow%5Fexecution%22%2C%22start%5Fduo%5Fworkflow%5Fexecution%22%2C%22submit%5Fgitlab%5Fduo%5Fquestion%22%2C%22tokens%5Fper%5Fembedding%22%2C%22tokens%5Fper%5Fuser%5Frequest%5Fprompt%22%2C%22tokens%5Fper%5Fuser%5Frequest%5Fresponse%22%5D%3B%0Agl%2EonlySendDuoEvents%20%3D%20true%3B%0A%0A%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%3Clink%20rel%3D%22preload%22%20href%3D%22%2Fassets%2Fapplication%5Futilities%2De3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855%2Ecss%22%20as%3D%22style%22%20type%3D%22text%2Fcss%22%3E%0A%3Clink%20rel%3D%22preload%22%20href%3D%22%2Fassets%2Fapplication%2D1d952d208d723bdf3130c71408c541e737f5d985ea472b98119c5fcbade45d06%2Ecss%22%20as%3D%22style%22%20type%3D%22text%2Fcss%22%3E%0A%3Clink%20rel%3D%22preload%22%20href%3D%22%2Fassets%2Fhighlight%2Fthemes%2Fwhite%2Df9894e9bc9414456158c25fb1a2f853ace8855b6a40b2b43001d20fb651b5512%2Ecss%22%20as%3D%22style%22%20type%3D%22text%2Fcss%22%3E%0A%0A%0A%0A%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Egroups%2Esettings%2Ework%5Fitems%2Eshow%2Dsuper%5Fsidebar%2Efbf03cc2%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Esearch%2Eshow%2Dsuper%5Fsidebar%2E7b972950%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fsuper%5Fsidebar%2E1932d191%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Eprojects%2Dpages%2Eprojects%2Eactivity%2Dpages%2Eprojects%2Ealert%5Fmanagement%2Edetails%2Dpages%2Eproject%2Da2aaf4a3%2E7d5c8704%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2F24af373d%2E8186bc10%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fdbe6a049%2E8c51c52f%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Eprojects%2Eblob%2Eshow%2Dpages%2Eprojects%2Eshow%2Dpages%2Eprojects%2Esnippets%2Eedit%2Dpages%2Eprojects%2Esni%2D42df7d4c%2E9149d9ff%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fb80d5d1a%2E5f2c0e8d%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2F4e53015a%2Ee3485942%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Eprojects%2Eblob%2Eshow%2Dpages%2Eprojects%2Eshow%2Dpages%2Eprojects%2Esnippets%2Eshow%2Dpages%2Eprojects%2Etre%2Dc684fcf6%2Ebd20a0d9%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2F137afadc%2E2c49fd23%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Eprojects%2Eblob%2Eshow%2Dpages%2Eprojects%2Ecommits%2Eshow%2Dpages%2Eprojects%2Eshow%2Dpages%2Eprojects%2Etree%2Eshow%2E3501fd43%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Eprojects%2Eblob%2Eshow%2Dpages%2Eprojects%2Eget%5Fstarted%2Eshow%2Dpages%2Eprojects%2Eshow%2Dpages%2Eprojects%2Etree%2Eshow%2E04a9931d%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fcommons%2Dpages%2Eprojects%2Eblob%2Eshow%2Dpages%2Eprojects%2Eshow%2Dpages%2Eprojects%2Etree%2Eshow%2E93774a77%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%3Cscript%20src%3D%22%2Fassets%2Fwebpack%2Fpages%2Eprojects%2Eblob%2Eshow%2Eb8918b27%2Echunk%2Ejs%22%20defer%3D%22defer%22%3E%3C%2Fscript%3E%0A%0A%3Cmeta%20content%3D%22object%22%20property%3D%22og%3Atype%22%3E%0A%3Cmeta%20content%3D%22GitLab%22%20property%3D%22og%3Asite%5Fname%22%3E%0A%3Cmeta%20content%3D%22inst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%20%C2%B7%20main%20%C2%B7%20Global%20Health%20Resilience%20%2F%20clim4health%20%C2%B7%20GitLab%22%20property%3D%22og%3Atitle%22%3E%0A%3Cmeta%20content%3D%22Earth%20Sciences%20Gitlab%22%20property%3D%22og%3Adescription%22%3E%0A%3Cmeta%20content%3D%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fuploads%2F%2D%2Fsystem%2Fproject%2Favatar%2F1708%2FClim4health%2Epng%22%20property%3D%22og%3Aimage%22%3E%0A%3Cmeta%20content%3D%2264%22%20property%3D%22og%3Aimage%3Awidth%22%3E%0A%3Cmeta%20content%3D%2264%22%20property%3D%22og%3Aimage%3Aheight%22%3E%0A%3Cmeta%20content%3D%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fghr%2Fclim4health%2F%2D%2Fblob%2Fmain%2Finst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%3Fref%5Ftype%3Dheads%22%20property%3D%22og%3Aurl%22%3E%0A%3Cmeta%20content%3D%22summary%22%20property%3D%22twitter%3Acard%22%3E%0A%3Cmeta%20content%3D%22inst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%20%C2%B7%20main%20%C2%B7%20Global%20Health%20Resilience%20%2F%20clim4health%20%C2%B7%20GitLab%22%20property%3D%22twitter%3Atitle%22%3E%0A%3Cmeta%20content%3D%22Earth%20Sciences%20Gitlab%22%20property%3D%22twitter%3Adescription%22%3E%0A%3Cmeta%20content%3D%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fuploads%2F%2D%2Fsystem%2Fproject%2Favatar%2F1708%2FClim4health%2Epng%22%20property%3D%22twitter%3Aimage%22%3E%0A%0A%3Cmeta%20name%3D%22csrf%2Dparam%22%20content%3D%22authenticity%5Ftoken%22%20%2F%3E%0A%3Cmeta%20name%3D%22csrf%2Dtoken%22%20content%3D%22%5FSTpiCBRFByjSzuVDanGIjDXJlLNxpQw5ilIhope7jTzGD9melT%5FQkJLGHZms%2DRhTxP514rLEgGZvOWrfXF5Mg%22%20%2F%3E%0A%3Cmeta%20name%3D%22csp%2Dnonce%22%20%2F%3E%0A%3Cmeta%20name%3D%22action%2Dcable%2Durl%22%20content%3D%22%2F%2D%2Fcable%22%20%2F%3E%0A%3Clink%20href%3D%22%2F%2D%2Fmanifest%2Ejson%22%20rel%3D%22manifest%22%3E%0A%3Clink%20rel%3D%22icon%22%20type%3D%22image%2Fpng%22%20href%3D%22%2Fassets%2Ffavicon%2D72a2cad5025aa931d6ea56c3201d1f18e68a8cd39788c7c80d5b2b82aa5143ef%2Epng%22%20id%3D%22favicon%22%20data%2Doriginal%2Dhref%3D%22%2Fassets%2Ffavicon%2D72a2cad5025aa931d6ea56c3201d1f18e68a8cd39788c7c80d5b2b82aa5143ef%2Epng%22%20%2F%3E%0A%3Clink%20rel%3D%22apple%2Dtouch%2Dicon%22%20type%3D%22image%2Fx%2Dicon%22%20href%3D%22%2Fassets%2Fapple%2Dtouch%2Dicon%2Db049d4bc0dd9626f31db825d61880737befc7835982586d015bded10b4435460%2Epng%22%20%2F%3E%0A%3Clink%20href%3D%22%2Fsearch%2Fopensearch%2Exml%22%20rel%3D%22search%22%20title%3D%22Search%20GitLab%22%20type%3D%22application%2Fopensearchdescription%2Bxml%22%3E%0A%0A%0A%0A%0A%3Cmeta%20content%3D%22Earth%20Sciences%20Gitlab%22%20name%3D%22description%22%3E%0A%3Cmeta%20content%3D%22%23ececef%22%20name%3D%22theme%2Dcolor%22%3E%0A%3C%2Fhead%3E%0A%0A%3Cbody%20class%3D%22tab%2Dwidth%2D8%20gl%2Dbrowser%2Dgeneric%20gl%2Dplatform%2Dother%20body%2Dfixed%2Dscrollbar%22%20data%2Dgroup%3D%22ghr%22%20data%2Dgroup%2Dfull%2Dpath%3D%22ghr%22%20data%2Dnamespace%2Did%3D%221558%22%20data%2Dpage%3D%22projects%3Ablob%3Ashow%22%20data%2Dpage%2Dtype%2Did%3D%22main%2Finst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%22%20data%2Dproject%3D%22clim4health%22%20data%2Dproject%2Dfull%2Dpath%3D%22ghr%2Fclim4health%22%20data%2Dproject%2Did%3D%221708%22%20data%2Dproject%2Dstudio%2Davailable%3D%22false%22%20data%2Dproject%2Dstudio%2Denabled%3D%22false%22%3E%0A%3Cdiv%20id%3D%22js%2Dtooltips%2Dcontainer%22%3E%3C%2Fdiv%3E%0A%3Cdiv%20id%3D%22js%2Ddrawer%2Dcontainer%22%3E%3C%2Fdiv%3E%0A%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0Agl%20%3D%20window%2Egl%20%7C%7C%20%7B%7D%3B%0Agl%2Eclient%20%3D%20%7B%22isGeneric%22%3Atrue%2C%22isOther%22%3Atrue%7D%3B%0A%0A%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%0A%0A%3Cheader%20class%3D%22header%2Dlogged%2Dout%22%20data%2Dtestid%3D%22navbar%22%3E%0A%3Ca%20class%3D%22gl%2Dsr%2Donly%20gl%2Daccessibility%22%20href%3D%22%23content%2Dbody%22%3ESkip%20to%20content%3C%2Fa%3E%0A%3Cdiv%20class%3D%22container%2Dfluid%22%3E%0A%3Cnav%20aria%2Dlabel%3D%22Explore%20GitLab%22%20class%3D%22header%2Dlogged%2Dout%2Dnav%20gl%2Dflex%20gl%2Dgap%2D3%20gl%2Djustify%2Dbetween%22%3E%0A%3Cdiv%20class%3D%22gl%2Dflex%20gl%2Ditems%2Dcenter%20gl%2Dgap%2D1%22%3E%0A%3Cspan%20class%3D%22gl%2Dsr%2Donly%22%3EGitLab%3C%2Fspan%3E%0A%3Ca%20title%3D%22Homepage%22%20id%3D%22logo%22%20class%3D%22header%2Dlogged%2Dout%2Dlogo%20has%2Dtooltip%22%20aria%2Dlabel%3D%22Homepage%22%20data%2Dtrack%2Dlabel%3D%22main%5Fnavigation%22%20data%2Dtrack%2Daction%3D%22click%5Fgitlab%5Flogo%5Flink%22%20data%2Dtrack%2Dproperty%3D%22navigation%5Ftop%22%20href%3D%22%2F%22%3E%3Csvg%20aria%2Dhidden%3D%22true%22%20role%3D%22img%22%20class%3D%22tanuki%2Dlogo%22%20width%3D%2225%22%20height%3D%2224%22%20viewBox%3D%220%200%2025%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%22%3E%0A%20%20%3Cpath%20class%3D%22tanuki%2Dshape%20tanuki%22%20d%3D%22m24%2E507%209%2E5%2D%2E034%2D%2E09L21%2E082%2E562a%2E896%2E896%200%200%200%2D1%2E694%2E091l%2D2%2E29%207%2E01H7%2E825L5%2E535%2E653a%2E898%2E898%200%200%200%2D1%2E694%2D%2E09L%2E451%209%2E411%2E416%209%2E5a6%2E297%206%2E297%200%200%200%202%2E09%207%2E278l%2E012%2E01%2E03%2E022%205%2E16%203%2E867%202%2E56%201%2E935%201%2E554%201%2E176a1%2E051%201%2E051%200%200%200%201%2E268%200l1%2E555%2D1%2E176%202%2E56%2D1%2E935%205%2E197%2D3%2E89%2E014%2D%2E01A6%2E297%206%2E297%200%200%200%2024%2E507%209%2E5Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22%23E24329%22%2F%3E%0A%20%20%3Cpath%20class%3D%22tanuki%2Dshape%20right%2Dcheek%22%20d%3D%22m24%2E507%209%2E5%2D%2E034%2D%2E09a11%2E44%2011%2E44%200%200%200%2D4%2E56%202%2E051l%2D7%2E447%205%2E632%204%2E742%203%2E584%205%2E197%2D3%2E89%2E014%2D%2E01A6%2E297%206%2E297%200%200%200%2024%2E507%209%2E5Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22%23FC6D26%22%2F%3E%0A%20%20%3Cpath%20class%3D%22tanuki%2Dshape%20chin%22%20d%3D%22m7%2E707%2020%2E677%202%2E56%201%2E935%201%2E555%201%2E176a1%2E051%201%2E051%200%200%200%201%2E268%200l1%2E555%2D1%2E176%202%2E56%2D1%2E935%2D4%2E743%2D3%2E584%2D4%2E755%203%2E584Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22%23FCA326%22%2F%3E%0A%20%20%3Cpath%20class%3D%22tanuki%2Dshape%20left%2Dcheek%22%20d%3D%22M5%2E01%2011%2E461a11%2E43%2011%2E43%200%200%200%2D4%2E56%2D2%2E05L%2E416%209%2E5a6%2E297%206%2E297%200%200%200%202%2E09%207%2E278l%2E012%2E01%2E03%2E022%205%2E16%203%2E867%204%2E745%2D3%2E584%2D7%2E444%2D5%2E632Z%22%0A%20%20%20%20%20%20%20%20fill%3D%22%23FC6D26%22%2F%3E%0A%3C%2Fsvg%3E%0A%0A%3C%2Fa%3E%3C%2Fdiv%3E%0A%3Cul%20class%3D%22gl%2Dlist%2Dnone%20gl%2Dp%2D0%20gl%2Dm%2D0%20gl%2Dflex%20gl%2Dgap%2D3%20gl%2Ditems%2Dcenter%20gl%2Dgrow%22%3E%0A%3Cli%20class%3D%22header%2Dlogged%2Dout%2Dnav%2Ditem%22%3E%0A%3Ca%20class%3D%22%22%20href%3D%22%2Fexplore%22%3EExplore%3C%2Fa%3E%0A%3C%2Fli%3E%0A%3C%2Ful%3E%0A%3Cul%20class%3D%22gl%2Dlist%2Dnone%20gl%2Dp%2D0%20gl%2Dm%2D0%20gl%2Dflex%20gl%2Dgap%2D3%20gl%2Ditems%2Dcenter%20gl%2Djustify%2Dend%22%3E%0A%3Cli%20class%3D%22header%2Dlogged%2Dout%2Dnav%2Ditem%22%3E%0A%3Ca%20href%3D%22%2Fusers%2Fsign%5Fin%3Fredirect%5Fto%5Freferer%3Dyes%22%3ESign%20in%3C%2Fa%3E%0A%3C%2Fli%3E%0A%3C%2Ful%3E%0A%3C%2Fnav%3E%0A%3C%2Fdiv%3E%0A%3C%2Fheader%3E%0A%0A%3Cdiv%20class%3D%22layout%2Dpage%20page%2Dwith%2Dsuper%2Dsidebar%22%3E%0A%3Caside%20class%3D%22js%2Dsuper%2Dsidebar%20super%2Dsidebar%20super%2Dsidebar%2Dloading%22%20data%2Dcommand%2Dpalette%3D%22%7B%26quot%3Bproject%5Ffiles%5Furl%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Ffiles%2Fmain%3Fformat%3Djson%26quot%3B%2C%26quot%3Bproject%5Fblob%5Furl%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fblob%2Fmain%26quot%3B%7D%22%20data%2Dforce%2Ddesktop%2Dexpanded%2Dsidebar%3D%22%22%20data%2Dis%2Dsaas%3D%22false%22%20data%2Droot%2Dpath%3D%22%2F%22%20data%2Dsidebar%3D%22%7B%26quot%3Bis%5Flogged%5Fin%26quot%3B%3Afalse%2C%26quot%3Bcompare%5Fplans%5Furl%26quot%3B%3A%26quot%3Bhttps%3A%2F%2Fabout%2Egitlab%2Ecom%2Fpricing%26quot%3B%2C%26quot%3Bcontext%5Fswitcher%5Flinks%26quot%3B%3A%5B%7B%26quot%3Btitle%26quot%3B%3A%26quot%3BExplore%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fexplore%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Bcompass%26quot%3B%7D%5D%2C%26quot%3Bcurrent%5Fmenu%5Fitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bproject%5Foverview%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3Bclim4health%26quot%3B%2C%26quot%3Bavatar%26quot%3B%3A%26quot%3B%2Fuploads%2F%2D%2Fsystem%2Fproject%2Favatar%2F1708%2FClim4health%2Epng%26quot%3B%2C%26quot%3Bentity%5Fid%26quot%3B%3A1708%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dproject%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bmanage%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BManage%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Busers%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2Factivity%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bactivity%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BActivity%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2Factivity%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dproject%2Dactivity%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bmembers%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BMembers%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fproject%5Fmembers%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Blabels%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BLabels%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Flabels%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bplan%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BPlan%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Bplanning%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fissues%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bproject%5Fissue%5Flist%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BIssues%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fissues%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dissues%20has%2Dsub%2Ditems%26quot%3B%2C%26quot%3Bpill%5Fcount%5Ffield%26quot%3B%3A%26quot%3BopenIssuesCount%26quot%3B%2C%26quot%3Bpill%5Fcount%5Fdynamic%26quot%3B%3Afalse%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bboards%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BIssue%20boards%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fboards%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dissue%2Dboards%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bmilestones%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BMilestones%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fmilestones%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bproject%5Fwiki%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BWiki%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fwikis%2Fhome%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dwiki%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bduo%5Fagents%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BAutomate%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Btanuki%2Dai%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fautomate%2Fagent%2Dsessions%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bagents%5Fruns%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BAgent%20sessions%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fautomate%2Fagent%2Dsessions%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bcode%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BCode%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Bcode%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Ftree%2Fmain%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Atrue%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bfiles%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BRepository%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Ftree%2Fmain%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dtree%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Atrue%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bbranches%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BBranches%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fbranches%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bcommits%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BCommits%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fcommits%2Fmain%3Fref%5Ftype%3Dheads%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dcommits%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Btags%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BTags%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Ftags%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bgraphs%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BRepository%20graph%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fnetwork%2Fmain%3Fref%5Ftype%3Dheads%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dnetwork%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bcompare%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BCompare%20revisions%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fcompare%3Ffrom%3Dmain%5Cu0026to%3Dmain%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bproject%5Fsnippets%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BSnippets%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fsnippets%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dsnippets%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bdeploy%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BDeploy%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Bdeployments%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Freleases%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Breleases%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BReleases%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Freleases%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Ddeployments%2Dreleases%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bpackages%5Fregistry%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BPackage%20registry%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fpackages%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dcontainer%2Dregistry%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bmodel%5Fregistry%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BModel%20registry%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fml%2Fmodels%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Boperations%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BOperate%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Bcloud%2Dpod%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fterraform%5Fmodule%5Fregistry%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Binfrastructure%5Fregistry%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BTerraform%20modules%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fterraform%5Fmodule%5Fregistry%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bmonitor%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BMonitor%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Bmonitor%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fincidents%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bincidents%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BIncidents%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fincidents%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Banalyze%5Fmenu%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BAnalyze%26quot%3B%2C%26quot%3Bicon%26quot%3B%3A%26quot%3Bchart%26quot%3B%2C%26quot%3Bavatar%5Fshape%26quot%3B%3A%26quot%3Brect%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fvalue%5Fstream%5Fanalytics%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%2C%26quot%3Bitems%26quot%3B%3A%5B%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bcycle%5Fanalytics%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BValue%20stream%20analytics%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fvalue%5Fstream%5Fanalytics%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Dproject%2Dcycle%2Danalytics%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bcontributors%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BContributor%20analytics%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fgraphs%2Fmain%3Fref%5Ftype%3Dheads%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Brepository%5Fanalytics%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BRepository%20analytics%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fgraphs%2Fmain%2Fcharts%26quot%3B%2C%26quot%3Blink%5Fclasses%26quot%3B%3A%26quot%3Bshortcuts%2Drepository%2Dcharts%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%2C%7B%26quot%3Bid%26quot%3B%3A%26quot%3Bmodel%5Fexperiments%26quot%3B%2C%26quot%3Btitle%26quot%3B%3A%26quot%3BModel%20experiments%26quot%3B%2C%26quot%3Blink%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fml%2Fexperiments%26quot%3B%2C%26quot%3Bis%5Factive%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bseparated%26quot%3B%3Afalse%7D%5D%2C%26quot%3Bcurrent%5Fcontext%5Fheader%26quot%3B%3A%26quot%3BProject%26quot%3B%2C%26quot%3Bsupport%5Fpath%26quot%3B%3A%26quot%3Bhttps%3A%2F%2Fabout%2Egitlab%2Ecom%2Fget%2Dhelp%2F%26quot%3B%2C%26quot%3Bdocs%5Fpath%26quot%3B%3A%26quot%3B%2Fhelp%2Fdocs%26quot%3B%2C%26quot%3Bdisplay%5Fwhats%5Fnew%26quot%3B%3Afalse%2C%26quot%3Bshow%5Fversion%5Fcheck%26quot%3B%3Anull%2C%26quot%3Bsearch%26quot%3B%3A%7B%26quot%3Bsearch%5Fpath%26quot%3B%3A%26quot%3B%2Fsearch%26quot%3B%2C%26quot%3Bissues%5Fpath%26quot%3B%3A%26quot%3B%2Fdashboard%2Fissues%26quot%3B%2C%26quot%3Bmr%5Fpath%26quot%3B%3A%26quot%3B%2Fdashboard%2Fmerge%5Frequests%26quot%3B%2C%26quot%3Bautocomplete%5Fpath%26quot%3B%3A%26quot%3B%2Fsearch%2Fautocomplete%26quot%3B%2C%26quot%3Bsettings%5Fpath%26quot%3B%3A%26quot%3B%2Fsearch%2Fsettings%26quot%3B%2C%26quot%3Bsearch%5Fcontext%26quot%3B%3A%7B%26quot%3Bgroup%26quot%3B%3A%7B%26quot%3Bid%26quot%3B%3A1558%2C%26quot%3Bname%26quot%3B%3A%26quot%3BGlobal%20Health%20Resilience%26quot%3B%2C%26quot%3Bfull%5Fname%26quot%3B%3A%26quot%3BGlobal%20Health%20Resilience%26quot%3B%7D%2C%26quot%3Bgroup%5Fmetadata%26quot%3B%3A%7B%26quot%3Bissues%5Fpath%26quot%3B%3A%26quot%3B%2Fgroups%2Fghr%2F%2D%2Fissues%26quot%3B%2C%26quot%3Bmr%5Fpath%26quot%3B%3A%26quot%3B%2Fgroups%2Fghr%2F%2D%2Fmerge%5Frequests%26quot%3B%7D%2C%26quot%3Bproject%26quot%3B%3A%7B%26quot%3Bid%26quot%3B%3A1708%2C%26quot%3Bname%26quot%3B%3A%26quot%3Bclim4health%26quot%3B%7D%2C%26quot%3Bproject%5Fmetadata%26quot%3B%3A%7B%26quot%3Bmr%5Fpath%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fmerge%5Frequests%26quot%3B%2C%26quot%3Bissues%5Fpath%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fissues%26quot%3B%7D%2C%26quot%3Bcode%5Fsearch%26quot%3B%3Atrue%2C%26quot%3Bref%26quot%3B%3A%26quot%3Bmain%26quot%3B%2C%26quot%3Bscope%26quot%3B%3Anull%2C%26quot%3Bfor%5Fsnippets%26quot%3B%3Anull%7D%7D%2C%26quot%3Bpanel%5Ftype%26quot%3B%3A%26quot%3Bproject%26quot%3B%2C%26quot%3Bshortcut%5Flinks%26quot%3B%3A%5B%7B%26quot%3Btitle%26quot%3B%3A%26quot%3BSnippets%26quot%3B%2C%26quot%3Bhref%26quot%3B%3A%26quot%3B%2Fexplore%2Fsnippets%26quot%3B%2C%26quot%3Bcss%5Fclass%26quot%3B%3A%26quot%3Bdashboard%2Dshortcuts%2Dsnippets%26quot%3B%7D%2C%7B%26quot%3Btitle%26quot%3B%3A%26quot%3BGroups%26quot%3B%2C%26quot%3Bhref%26quot%3B%3A%26quot%3B%2Fexplore%2Fgroups%26quot%3B%2C%26quot%3Bcss%5Fclass%26quot%3B%3A%26quot%3Bdashboard%2Dshortcuts%2Dgroups%26quot%3B%7D%2C%7B%26quot%3Btitle%26quot%3B%3A%26quot%3BProjects%26quot%3B%2C%26quot%3Bhref%26quot%3B%3A%26quot%3B%2Fexplore%2Fprojects%2Fstarred%26quot%3B%2C%26quot%3Bcss%5Fclass%26quot%3B%3A%26quot%3Bdashboard%2Dshortcuts%2Dprojects%26quot%3B%7D%5D%2C%26quot%3Bterms%26quot%3B%3Anull%7D%22%3E%3C%2Faside%3E%0A%0A%0A%3Cdiv%20class%3D%22content%2Dwrapper%22%3E%0A%3Cdiv%20class%3D%22broadcast%2Dwrapper%22%3E%0A%0A%0A%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22alert%2Dwrapper%20alert%2Dwrapper%2Dtop%2Dspace%20gl%2Dflex%20gl%2Dflex%2Dcol%20gl%2Dgap%2D3%20container%2Dfluid%20container%2Dlimited%22%3E%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%0A%3C%2Fdiv%3E%0A%0A%3Cdiv%20class%3D%22top%2Dbar%2Dfixed%20container%2Dfluid%22%20data%2Dtestid%3D%22top%2Dbar%22%3E%0A%3Cdiv%20class%3D%22top%2Dbar%2Dcontainer%20gl%2Dflex%20gl%2Ditems%2Dcenter%20gl%2Dgap%2D2%22%3E%0A%3Cdiv%20class%3D%22gl%2Dgrow%20gl%2Dbasis%2D0%20gl%2Dflex%20gl%2Ditems%2Dcenter%20gl%2Djustify%2Dstart%20gl%2Dgap%2D3%22%3E%0A%3Cbutton%20class%3D%22gl%2Dbutton%20btn%20btn%2Dicon%20btn%2Dmd%20btn%2Ddefault%20btn%2Ddefault%2Dtertiary%20js%2Dsuper%2Dsidebar%2Dtoggle%2Dexpand%20super%2Dsidebar%2Dtoggle%20%2Dgl%2Dml%2D3%22%20aria%2Dcontrols%3D%22super%2Dsidebar%22%20aria%2Dexpanded%3D%22false%22%20aria%2Dlabel%3D%22Primary%20navigation%20sidebar%22%20type%3D%22button%22%3E%3Csvg%20class%3D%22s16%20gl%2Dicon%20gl%2Dbutton%2Dicon%20%22%20data%2Dtestid%3D%22sidebar%2Dicon%22%3E%3Cuse%20href%3D%22%2Fassets%2Ficons%2D62cd41f10569bb5050df02409792752f47c042aa91f8d59f11b48b79e724f90d%2Esvg%23sidebar%22%3E%3C%2Fuse%3E%3C%2Fsvg%3E%0A%0A%3C%2Fbutton%3E%0A%3Cscript%20type%3D%22application%2Fld%2Bjson%22%3E%0A%7B%22%40context%22%3A%22https%3A%2F%2Fschema%2Eorg%22%2C%22%40type%22%3A%22BreadcrumbList%22%2C%22itemListElement%22%3A%5B%7B%22%40type%22%3A%22ListItem%22%2C%22position%22%3A1%2C%22name%22%3A%22Global%20Health%20Resilience%22%2C%22item%22%3A%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fghr%22%7D%2C%7B%22%40type%22%3A%22ListItem%22%2C%22position%22%3A2%2C%22name%22%3A%22clim4health%22%2C%22item%22%3A%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fghr%2Fclim4health%22%7D%2C%7B%22%40type%22%3A%22ListItem%22%2C%22position%22%3A3%2C%22name%22%3A%22Repository%22%2C%22item%22%3A%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fghr%2Fclim4health%2F%2D%2Fblob%2Fmain%2Finst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%3Fref%5Ftype%3Dheads%22%7D%5D%7D%0A%0A%0A%3C%2Fscript%3E%0A%3Cdiv%20data%2Dtestid%3D%22breadcrumb%2Dlinks%22%20id%3D%22js%2Dvue%2Dpage%2Dbreadcrumbs%2Dwrapper%22%3E%0A%3Cdiv%20data%2Dbreadcrumbs%2Djson%3D%22%5B%7B%26quot%3Btext%26quot%3B%3A%26quot%3BGlobal%20Health%20Resilience%26quot%3B%2C%26quot%3Bhref%26quot%3B%3A%26quot%3B%2Fghr%26quot%3B%2C%26quot%3BavatarPath%26quot%3B%3A%26quot%3B%2Fuploads%2F%2D%2Fsystem%2Fgroup%2Favatar%2F1558%2FCDC%2DGathany%2DAedes%2Dalbopictus%2D1%2Ejpg%26quot%3B%7D%2C%7B%26quot%3Btext%26quot%3B%3A%26quot%3Bclim4health%26quot%3B%2C%26quot%3Bhref%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%26quot%3B%2C%26quot%3BavatarPath%26quot%3B%3A%26quot%3B%2Fuploads%2F%2D%2Fsystem%2Fproject%2Favatar%2F1708%2FClim4health%2Epng%26quot%3B%7D%2C%7B%26quot%3Btext%26quot%3B%3A%26quot%3BRepository%26quot%3B%2C%26quot%3Bhref%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Fblob%2Fmain%2Finst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%3Fref%5Ftype%3Dheads%26quot%3B%2C%26quot%3BavatarPath%26quot%3B%3Anull%7D%5D%22%20id%3D%22js%2Dvue%2Dpage%2Dbreadcrumbs%22%3E%3C%2Fdiv%3E%0A%3Cdiv%20id%3D%22js%2Dinjected%2Dpage%2Dbreadcrumbs%22%3E%3C%2Fdiv%3E%0A%3Cdiv%20id%3D%22js%2Dpage%2Dbreadcrumbs%2Dextra%22%3E%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%0A%0A%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%0A%3Cdiv%20class%3D%22container%2Dfluid%20container%2Dlimited%20project%2Dhighlight%2Dpuc%22%3E%0A%3Cmain%20class%3D%22content%22%20id%3D%22content%2Dbody%22%20itemscope%20itemtype%3D%22http%3A%2F%2Fschema%2Eorg%2FSoftwareSourceCode%22%3E%0A%3Cdiv%20class%3D%22flash%2Dcontainer%20flash%2Dcontainer%2Dpage%20sticky%22%20data%2Dtestid%3D%22flash%2Dcontainer%22%3E%0A%3Cdiv%20id%3D%22js%2Dglobal%2Dalerts%22%3E%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%0A%0A%0A%0A%0A%0A%3Cdiv%20class%3D%22js%2Dsignature%2Dcontainer%22%20data%2Dsignatures%2Dpath%3D%22%2Fghr%2Fclim4health%2F%2D%2Fcommits%2F8251079e001af23ff5593a8ec0641cb6ae24381b%2Fsignatures%3Flimit%3D1%22%3E%3C%2Fdiv%3E%0A%0A%3Cdiv%20class%3D%22tree%2Dholder%20gl%2Dpt%2D4%22%20id%3D%22tree%2Dholder%22%3E%0A%3Cdiv%20data%2Dblob%2Dpath%3D%22inst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%22%20data%2Dbreadcrumbs%2Dcan%2Dcollaborate%3D%22false%22%20data%2Dbreadcrumbs%2Dcan%2Dedit%2Dtree%3D%22false%22%20data%2Dbreadcrumbs%2Dcan%2Dpush%2Dcode%3D%22false%22%20data%2Dbreadcrumbs%2Dcan%2Dpush%2Dto%2Dbranch%3D%22false%22%20data%2Dbreadcrumbs%2Dnew%2Dblob%2Dpath%3D%22%2Fghr%2Fclim4health%2F%2D%2Fnew%2Fmain%22%20data%2Dbreadcrumbs%2Dnew%2Dbranch%2Dpath%3D%22%2Fghr%2Fclim4health%2F%2D%2Fbranches%2Fnew%22%20data%2Dbreadcrumbs%2Dnew%2Ddir%2Dpath%3D%22%2Fghr%2Fclim4health%2F%2D%2Fcreate%5Fdir%2Fmain%22%20data%2Dbreadcrumbs%2Dnew%2Dtag%2Dpath%3D%22%2Fghr%2Fclim4health%2F%2D%2Ftags%2Fnew%22%20data%2Dbreadcrumbs%2Dupload%2Dpath%3D%22%2Fghr%2Fclim4health%2F%2D%2Fcreate%2Fmain%22%20data%2Ddownload%2Dlinks%3D%22%5B%7B%26quot%3Btext%26quot%3B%3A%26quot%3Bzip%26quot%3B%2C%26quot%3Bpath%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Farchive%2Fmain%2Fclim4health%2Dmain%2Ezip%26quot%3B%7D%2C%7B%26quot%3Btext%26quot%3B%3A%26quot%3Btar%2Egz%26quot%3B%2C%26quot%3Bpath%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Farchive%2Fmain%2Fclim4health%2Dmain%2Etar%2Egz%26quot%3B%7D%2C%7B%26quot%3Btext%26quot%3B%3A%26quot%3Btar%2Ebz2%26quot%3B%2C%26quot%3Bpath%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Farchive%2Fmain%2Fclim4health%2Dmain%2Etar%2Ebz2%26quot%3B%7D%2C%7B%26quot%3Btext%26quot%3B%3A%26quot%3Btar%26quot%3B%2C%26quot%3Bpath%26quot%3B%3A%26quot%3B%2Fghr%2Fclim4health%2F%2D%2Farchive%2Fmain%2Fclim4health%2Dmain%2Etar%26quot%3B%7D%5D%22%20data%2Descaped%2Dref%3D%22main%22%20data%2Dhistory%2Dlink%3D%22%2Fghr%2Fclim4health%2F%2D%2Fcommits%2Fmain%22%20data%2Dhttp%2Durl%3D%22https%3A%2F%2Fgitlab%2Eearth%2Ebsc%2Ees%2Fghr%2Fclim4health%2Egit%22%20data%2Dnew%2Dworkspace%2Dpath%3D%22%2F%2D%2Fremote%5Fdevelopment%2Fworkspaces%2Fnew%22%20data%2Dorganization%2Did%3D%221%22%20data%2Dproject%2Did%3D%221708%22%20data%2Dproject%2Dpath%3D%22ghr%2Fclim4health%22%20data%2Dproject%2Droot%2Dpath%3D%22%2Fghr%2Fclim4health%22%20data%2Dproject%2Dshort%2Dpath%3D%22clim4health%22%20data%2Dref%3D%22main%22%20data%2Dref%2Dtype%3D%22heads%22%20data%2Droot%2Dref%3D%22main%22%20data%2Dssh%2Durl%3D%22git%40bscesgitlab01%2Ebsc%2Ees%3Aghr%2Fclim4health%2Egit%22%20data%2Dxcode%2Durl%3D%22%22%20id%3D%22js%2Drepository%2Dblob%2Dheader%2Dapp%22%3E%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22info%2Dwell%22%3E%0A%3Cdiv%20data%2Dhistory%2Dlink%3D%22%2Fghr%2Fclim4health%2F%2D%2Fcommits%2Fmain%22%20id%3D%22js%2Dlast%2Dcommit%22%3E%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22gl%2Dhidden%20%40sm%2Fpanel%3Agl%2Dblock%22%3E%0A%0A%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22blob%2Dcontent%2Dholder%20js%2Dper%2Dpage%22%20data%2Dblame%2Dper%2Dpage%3D%221000%22%20id%3D%22blob%2Dcontent%2Dholder%22%3E%0A%3Cdiv%20data%2Dblob%2Dpath%3D%22inst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%22%20data%2Dcan%2Ddownload%2Dcode%3D%22true%22%20data%2Descaped%2Dref%3D%22main%22%20data%2Dexplain%2Dcode%2Davailable%3D%22false%22%20data%2Dfull%2Dname%3D%22Global%20Health%20Resilience%20%2F%20clim4health%22%20data%2Dhas%2Drevs%2Dfile%3D%22false%22%20data%2Dnew%2Dworkspace%2Dpath%3D%22%2F%2D%2Fremote%5Fdevelopment%2Fworkspaces%2Fnew%22%20data%2Dorganization%2Did%3D%221%22%20data%2Doriginal%2Dbranch%3D%22main%22%20data%2Dproject%2Dpath%3D%22ghr%2Fclim4health%22%20data%2Dref%2Dtype%3D%22heads%22%20data%2Dresource%2Did%3D%22gid%3A%2F%2Fgitlab%2FProject%2F1708%22%20data%2Duser%2Did%3D%22%22%20id%3D%22js%2Dview%2Dblob%2Dapp%22%3E%0A%3Cdiv%20class%3D%22gl%2Dspinner%2Dcontainer%22%20role%3D%22status%22%3E%3Cspan%20aria%2Dhidden%20class%3D%22gl%2Dspinner%20gl%2Dspinner%2Dmd%20gl%2Dspinner%2Ddark%20%21gl%2Dalign%2Dtext%2Dbottom%22%3E%3C%2Fspan%3E%3Cspan%20class%3D%22gl%2Dsr%2Donly%20%21gl%2Dabsolute%22%3ELoading%3C%2Fspan%3E%0A%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%0A%3C%2Fdiv%3E%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0A%20%20window%2Egl%20%3D%20window%2Egl%20%7C%7C%20%7B%7D%3B%0A%20%20window%2Egl%2EwebIDEPath%20%3D%20%27%2F%2D%2Fide%2Fproject%2Fghr%2Fclim4health%2Fedit%2Fmain%2F%2D%2Finst%2Ffigures%2Fclim4health%5Ffunction%5Forder%2Esvg%27%0A%0A%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%3Cdiv%20data%2Dambiguous%3D%22false%22%20data%2Dref%3D%22main%22%20id%3D%22js%2Dambiguous%2Dref%2Dmodal%22%3E%3C%2Fdiv%3E%0A%0A%3C%2Fmain%3E%0A%3C%2Fdiv%3E%0A%0A%0A%3C%2Fdiv%3E%0A%3C%2Fdiv%3E%0A%0A%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0Aif%20%28%27loading%27%20in%20HTMLImageElement%2Eprototype%29%20%7B%0A%20%20document%2EquerySelectorAll%28%27img%2Elazy%27%29%2EforEach%28img%20%3D%3E%20%7B%0A%20%20%20%20img%2Eloading%20%3D%20%27lazy%27%3B%0A%20%20%20%20let%20imgUrl%20%3D%20img%2Edataset%2Esrc%3B%0A%20%20%20%20%2F%2F%20Only%20adding%20width%20%2B%20height%20for%20avatars%20for%20now%0A%20%20%20%20if%20%28imgUrl%2EindexOf%28%27%2Favatar%2F%27%29%20%3E%20%2D1%20%26%26%20imgUrl%2EindexOf%28%27%3F%27%29%20%3D%3D%3D%20%2D1%29%20%7B%0A%20%20%20%20%20%20const%20targetWidth%20%3D%20img%2EgetAttribute%28%27width%27%29%20%7C%7C%20img%2Ewidth%3B%0A%20%20%20%20%20%20imgUrl%20%2B%3D%20%60%3Fwidth%3D%24%7BtargetWidth%7D%60%3B%0A%20%20%20%20%7D%0A%20%20%20%20img%2Esrc%20%3D%20imgUrl%3B%0A%20%20%20%20img%2EremoveAttribute%28%27data%2Dsrc%27%29%3B%0A%20%20%20%20img%2EclassList%2Eremove%28%27lazy%27%29%3B%0A%20%20%20%20img%2EclassList%2Eadd%28%27js%2Dlazy%2Dloaded%27%29%3B%0A%20%20%20%20img%2Edataset%2Etestid%20%3D%20%27js%2Dlazy%2Dloaded%2Dcontent%27%3B%0A%20%20%7D%29%3B%0A%7D%0A%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%3Cscript%3E%0A%2F%2F%3C%21%5BCDATA%5B%0Agl%20%3D%20window%2Egl%20%7C%7C%20%7B%7D%3B%0Agl%2Eexperiments%20%3D%20%7B%7D%3B%0A%0A%0A%2F%2F%5D%5D%3E%0A%3C%2Fscript%3E%0A%0A%3C%2Fbody%3E%0A%3C%2Fhtml%3E%0A%0A" alt="Figure 1: Structure of the **clim4health** package, outlining its functions and general functionality." width="100%" />
+<p class="caption">
+Figure 1: Structure of the <strong>clim4health</strong> package, outlining its functions and general functionality.
+</p>
+</div>
+<p>This vignette outlines one full example workflow using the <strong>clim4health</strong> package. The process is organized into three key stages: obtaining input data, transforming and processing the data, and preparing outputs.</p>
+<div id="obtain-input-data" class="section level3">
+<h3>1. Obtain input data</h3>
+<p>To use <strong>clim4health</strong> functions, climate data must be loaded into an R session in a consistent format called an <em>s2dv_cube</em>. This object can be created by:</p>
+<ul>
+<li><p>downloading data from the CDS using <code>c4h_get()</code>, and then loading it using <code>c4h_load()</code>.</p></li>
+<li><p>loading data from a local file and transforming it into an s2dv_cube either manually or using <code>CSTools::s2dv_cube()</code>. The <code>clim4health_s2dv_cubes</code> vignette provides a worked example of how to do this for weather station data.</p></li>
+</ul>
+<p>To use the rest of the <strong>clim4health</strong> functions, the data must be in an s2dv_cube format with the following dimensions:</p>
+<ul>
+<li><p><strong>dataset</strong> - the datasets that are loaded.</p></li>
+<li><p><strong>var</strong> - the variables that are loaded, e.g. temperature, precipitation, etc.</p></li>
+<li><p><strong>sdate</strong> - the forecast initialisation or start dates.</p></li>
+<li><p><strong>time</strong> - the forecast lead time.</p></li>
+<li><p><strong>ensemble</strong> - the model ensemble members.</p></li>
+<li><p>one or two spatial dimensions, either:</p>
+<ul>
+<li><p><strong>latitude</strong> and <strong>longitude</strong> for gridded data</p></li>
+<li><p><strong>area</strong> for polygon data, e.g. administrative areas such as states or provinces</p></li>
+<li><p><strong>location</strong> for point data, e.g. weather station data</p></li>
+</ul></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Tip</strong>: the dimension <strong>dataset</strong> will always have size 1 in <strong>clim4health</strong> cases. It only exists because it is required for package dependencies in the downscaling and verification functions.</p>
+</blockquote>
+<p>Once the data has been loaded as an s2dv_cube, the user can move on to the transformation and postprocessing steps, which are described in the next section.</p>
+</div>
+<div id="transform-and-process-the-data" class="section level3">
+<h3>2. Transform and process the data</h3>
+<p>There are several functions available to transform and process the data, which can be applied in any order depending on the required output. These include:</p>
+<p>For the more complex functions <code>c4h_downscale()</code> and <code>c4h_verify()</code>, vignettes are available (<code>clim4health_downscaling</code> and <code>clim4health_verification</code>) which provide more detailed information about the methodologies available and relevant choices of input arguments.</p>
+</div>
+<div id="prepare-outputs" class="section level3">
+<h3>3. Prepare outputs</h3>
+<p>Once the data has been transformed and processed as required, the user can choose to plot the data, or convert it to a different data type, and save it.</p>
+</div>
+</div>
+</div>
+<div id="clim4health-workflow" class="section level1">
+<h1>clim4health workflow</h1>
+<p>In this example, we demonstrate how to use <strong>clim4health</strong> to load and downscale seasonal forecast data, and plot the data at various stages.</p>
+<p>In this example, we will perform the following steps:</p>
+<p><strong>Step 1:</strong></p>
+<ul>
+<li>Load the forecast, hindcast, and reanalysis data into R as s2dv_cube objects.</li>
+<li>Convert the units of the datasets.</li>
+<li>Plot the forecast, hindcast, and reanalysis data to visualize the raw data.</li>
+</ul>
+<p><strong>Step 2:</strong></p>
+<ul>
+<li>Spatially aggregate the hindcast and reanalysis data to administrative areas.</li>
+<li>Alternatively, downscale the forecast and hindcast data to the finer spatial resolution of the reanalysis data.</li>
+<li>Plot the downscaled forecast and hindcast data to visualize the downscaling results.</li>
+<li>Perform a forecast verification to assess the skill of the forecast model compared to the reanalysis data.</li>
+<li>Apply a threshold-based mask to the downscaled forecast data to identify only grid cells that exceed a certain temperature threshold.</li>
+<li>Aggregate the data to a different temporal resolution, e.g. weekly or yearly.</li>
+<li>Collapse the data across one or more dimensions, e.g. to calculate the ensemble mean or maximum value across time.</li>
+</ul>
+<p><strong>Step 3:</strong></p>
+<ul>
+<li>Convert the transformed data to a different data type, e.g. to a raster, polygon, or data frame.</li>
+<li>Save the data.</li>
+</ul>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: the order of operations performed here is illustrative only, and users should decide based on their requirements.</p>
+</blockquote>
+<p>First, load the required libraries.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true"></a><span class="kw">library</span>(clim4health)</span></code></pre></div>
+<div id="loading-inspecting-and-preprocessing-data" class="section level2">
+<h2>1. Loading, inspecting, and preprocessing data</h2>
+<div id="dataset-description" class="section level3">
+<h3>Dataset description</h3>
+<p>The data used in this example are the monthly mean 2m temperature forecast (issued in January 2025 for 3 months lead time) from ECMWF’s System 5.1 seasonal forecast, its corresponding hindcast, as well as reanalysis data from ERA5Land covering the same hindcast period (2010-2012).</p>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: in reality, a much longer hindcast period is required to downscale and verify seasonal forecasts, but a short period is used here for demonstration purposes.</p>
+</blockquote>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true"></a><span class="co"># Load the forecast data</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true"></a>fcst_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/forecast/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true"></a>fcst_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(fcst_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true"></a>fcst &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(fcst_path,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2025</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="st">&quot;all&quot;</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true"></a><span class="co"># Print a summary of the values of the forecast data</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true"></a><span class="kw">summary</span>(fcst<span class="op">$</span>data)</span></code></pre></div>
+<p>We can also load the hindcast and reanalysis data, which should be initialized in the same month as the forecast (e.g. January), but for previous years. The hindcast and reanalysis should have the same time period for the downscaling and verifications steps.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="co"># Load the hindcast data</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a>hindcast_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/hindcast/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a>hindcast_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(hindcast_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true"></a>hcst &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(hindcast_path,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true"></a>reanalysis_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/reanalysis/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true"></a>reanalysis_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(reanalysis_path, <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true"></a><span class="co"># Load the reanalysis data</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true"></a>rean &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(reanalysis_path,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true"></a>                 <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true"></a>                 <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true"></a>                 <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true"></a>                 <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true"></a>                 <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span></code></pre></div>
+<p>Print the dimensions of the hindcast and reanalysis data, to compare with the forecast.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a><span class="kw">print</span>(fcst<span class="op">$</span>dims)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a><span class="kw">print</span>(hcst<span class="op">$</span>dims)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a><span class="kw">print</span>(rean<span class="op">$</span>dims)</span></code></pre></div>
+<p>Follow the <code>clim4health_s2dv_cubes</code> vignette for more information on the structure of the clim4health s2dv_cube objects, as well as details about the types of climate data used here.</p>
+</div>
+<div id="data-preprocessing" class="section level3">
+<h3>Data preprocessing</h3>
+<p>Now that we have loaded the data, let’s check the units.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a><span class="co"># Display the current units</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true"></a><span class="kw">c4h_convert_units</span>(fcst, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>)</span></code></pre></div>
+<p>We saw above that the temperature data are stored in Kelvin, which is common for climate model output and reanalyses due to the model physics. We can convert the units to Celsius, which is more useful in health impact studies, using the <code>c4h_convert_units()</code> function.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="co"># Convert from Kelvin to Celsius</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true"></a>fcst &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(fcst, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>, <span class="dt">from =</span> <span class="st">&quot;K&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true"></a>hcst &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(hcst, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>, <span class="dt">from =</span> <span class="st">&quot;K&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true"></a>rean &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(rean, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>, <span class="dt">from =</span> <span class="st">&quot;K&quot;</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true"></a><span class="co"># Display the new units</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true"></a><span class="kw">print</span>(<span class="kw">c4h_convert_units</span>(fcst, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>))</span></code></pre></div>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: If you are using monthly mean data from CDS, take care with units, in particular for variables such as precipitation. For example, the precipitation variable to be downloaded from the ERA5-Land monthly mean dataset is called <code>total_precipitation</code>, and the data is stored in units of <code>m</code>. However, this does not refer to <em>monthly</em> total precipitation. Instead, it is the <em>monthly mean of the daily</em> total precipitation. In this case, you would also need to perform an additional transformation to obtain the monthly sum precipitation. Unfortunately, <strong>clim4health</strong> cannot differentiate between the identical units of <code>m</code>, and so you would have to make this conversion manually (by typing <code>output_data$data &lt;- output_data$data * 30.44</code>).</p>
+</blockquote>
+</div>
+<div id="plot-the-raw-data" class="section level3">
+<h3>Plot the raw data</h3>
+<p>We can use <code>c4h_plot()</code> to plot the forecast, hindcast, and reanalysis data to visualize the raw data.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a><span class="co"># Plot the forecast data</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a><span class="kw">c4h_plot</span>(fcst, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true"></a><span class="co"># Plot the hindcast data</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true"></a><span class="kw">c4h_plot</span>(hcst, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true"></a><span class="co"># Plot the reanalysis data</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true"></a><span class="kw">c4h_plot</span>(rean, <span class="dt">var =</span> <span class="st">&quot;t2m&quot;</span>, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="processing-the-data" class="section level2">
+<h2>2. Processing the data</h2>
+<p>Once the data has been loaded and explored, we can use <strong>clim4health</strong> functions to transform, downscale, and verify the data as required. In this example, we will spatially aggregate the data to municipalities, calibrate the forecast and hindcast data to the reanalysis data, and perform a forecast verification to assess the skill of the forecast model. We will also apply a threshold-based mask to the data to identify only grid cells that exceed a certain temperature threshold.</p>
+<div id="spatial-aggregation" class="section level3">
+<h3>Spatial aggregation</h3>
+<p>Typically, climate data is stored on grids of latitude and longitude, particularly if it comes from a climate model or reanalysis. However, for health impact studies, we often want to aggregate the data to administrative areas such as municipalities, states, or provinces, so that it can be aligned with recorded health data. We can use the <code>c4h_space()</code> function to spatially aggregate the gridded data to these administrative areas.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a><span class="co"># Load the sf package to read in spatial data</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true"></a><span class="kw">library</span>(sf)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true"></a><span class="co"># Region municipalities</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true"></a>munip_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;areas&quot;</span>, <span class="st">&quot;munip_vallecauca.gpkg&quot;</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true"></a>                          <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true"></a>munip &lt;-<span class="st"> </span><span class="kw">read_sf</span>(munip_path)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true"></a><span class="co"># Spatial aggregation</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true"></a>hcst_aggr &lt;-<span class="st"> </span><span class="kw">c4h_space</span>(hcst, munip)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true"></a>rean_aggr &lt;-<span class="st"> </span><span class="kw">c4h_space</span>(rean, munip)</span></code></pre></div>
+<p>The climate datasets <code>hcst_aggr</code>, and <code>rean_aggr</code> are now aggregated to the same spatial areas, and, instead of containing <code>latitude</code> and <code>longitude</code> dimensions, they now contain an <code>area</code> dimension, which corresponds to the municipalities.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true"></a><span class="kw">print</span>(hcst_aggr<span class="op">$</span>dims)</span></code></pre></div>
+<p>We can plot the aggregated data in the same way as the gridded data, as <code>c4h_space()</code> stores the corresponding polygon geometries in <code>cube$attrs$area</code> in the output s2dv_cube <code>cube</code>, and <code>c4h_plot()</code> can utilize these geometries for visualization.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true"></a><span class="co"># Plot the aggregated hindcast data</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true"></a><span class="kw">c4h_plot</span>(hcst_aggr, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true"></a><span class="co"># Plot the aggregated reanalysis data</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true"></a><span class="kw">c4h_plot</span>(rean_aggr, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+<div id="downscaling" class="section level3">
+<h3>Downscaling</h3>
+<p><code>c4h_downscale()</code> allows the user to downscale, calibrate, and bias adjust the forecast and hindcast data to the finer spatial resolution of the reanalysis data. This is an important step for providing forecast data at a finer spatial resolution, and may help correct any systematic biases in the forecast model data.</p>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: see more information about the downscaling and calibrating capabilities in the <code>clim4health_downscaling</code> vignette.</p>
+</blockquote>
+<p>To use <code>c4h_downscale()</code>, the user must specify different parameters depending on the required methodology. The key parameters are:</p>
+<ul>
+<li><p><code>downscale_function</code>: the downscaling/calibration method to use. Options are <code>&quot;Interpolation&quot;</code>, <code>&quot;Intbc&quot;</code>, <code>&quot;Intlr&quot;</code>, and <code>&quot;Analogs&quot;</code>. See the <code>clim4health_downscaling</code> vignette for more information about these methods.</p></li>
+<li><p><code>obs</code>: the observational data.</p></li>
+<li><p><code>exp</code>: the experimental data (generally speaking, the hindcast data. It should have the same time period as the observational data, and is used to calculate the bias adjustment parameters).</p></li>
+<li><p><code>exp_cor</code>: the experimental data to which the bias adjustment parameters will be applied (generally speaking, the forecast data). If it is NULL, the bias adjustment parameters will be applied to <code>exp</code> instead. This is useful if the user wants to apply the bias adjustment parameters to a different dataset (e.g. forecast data) than the one used to calculate the bias adjustment parameters (e.g. hindcast data).</p></li>
+</ul>
+<p>First, let’s downscale the forecast data.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true"></a>cal &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="dt">downscale_function =</span> <span class="st">&quot;Intbc&quot;</span>, <span class="co"># downscaling method</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true"></a>                     <span class="dt">obs =</span> rean,                   <span class="co"># observational data, used to bias adjust the experiment</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true"></a>                     <span class="dt">exp =</span> hcst,                   <span class="co"># the experimental data to calculate the bias adjustment parameters</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true"></a>                     <span class="dt">exp_cor =</span> fcst,               <span class="co"># the experimental data to which the bias adjustment parameters will be applied</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true"></a>                     <span class="dt">method_bc =</span> <span class="st">&quot;bias&quot;</span>,           <span class="co"># for &quot;Intbc&quot;, the bias correction method to use</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true"></a>                     <span class="dt">method_remap =</span> <span class="st">&quot;bilinear&quot;</span>)    <span class="co"># the method to remap the data to the new grid</span></span></code></pre></div>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: you may see warnings when running <code>c4h_downscale()</code>. These are completely normal. For example, if you are using ERA5-Land reanalysis near the ocean, you will have many NA values, which may generate warnings.</p>
+</blockquote>
+<p><code>c4h_downscale()</code> returns a list of two s2dv_cubes:</p>
+<ul>
+<li><p><code>cal$exp</code> contains the downscaled/calibrated experimental data (in this case, the forecast data),</p></li>
+<li><p><code>cal$obs</code> contains the observational data.</p></li>
+</ul>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: in many cases, <code>cal$obs</code> will be the same as <code>rean_aggr</code> (the input <code>obs</code>), but there are certain cases where it may differ. See the <code>clim4health_downscaling</code> vignette for more information.</p>
+</blockquote>
+<p>We can also downscale the hindcast data, which is used in the verification step to assess the skill of the forecast model. In this case, we leave the <code>exp_cor</code> parameter as NULL.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a>cal_hcst &lt;-<span class="st"> </span><span class="kw">c4h_downscale</span>(<span class="dt">downscale_function =</span> <span class="st">&quot;Intbc&quot;</span>,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true"></a>                          <span class="dt">obs =</span> rean,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a>                          <span class="dt">exp =</span> hcst,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true"></a>                          <span class="dt">method_bc =</span> <span class="st">&quot;bias&quot;</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true"></a>                          <span class="dt">method_remap =</span> <span class="st">&quot;bilinear&quot;</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true"></a>                          <span class="dt">loocv =</span> <span class="ot">FALSE</span>)</span></code></pre></div>
+<p>Plot the downscaled forecast and hindcast data to visualise the results of the downscaling.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true"></a><span class="co"># Plot the downscaled forecast data</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true"></a><span class="kw">c4h_plot</span>(cal<span class="op">$</span>exp, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true"></a><span class="co"># Plot the downscaled hindcast data</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true"></a><span class="kw">c4h_plot</span>(cal_hcst<span class="op">$</span>exp, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+<div id="verification-and-postprocessing" class="section level3">
+<h3>Verification and postprocessing</h3>
+<p>When using subseasonal to decadal predictions, we use hindcasts to assess the <em>skill</em> of the predictions. We can use <code>c4h_verify()</code> to perform a forecast verification and quality assessment of the forecast model, by comparing the downscaled hindcast data to the reanalysis data. This will give us an indication of how skillful the forecast model is at predicting the observed values.</p>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: there are many different ways to perform a skill assessment or verification. See the <code>clim4health_verification</code> vignette for more information.</p>
+</blockquote>
+<p><code>c4h_verify()</code> requires the user to specify a selection of metrics using the parameter <code>metrics</code>, as well the experimental data (<code>exp</code>) and the observational data (<code>obs</code>). Further parameters can be specified depending on the selected metrics. The possible metrics to select are explored in detail in the <code>clim4health_verification</code> vignette, but for this example, we will calculate the Continuous Ranked Probability Skill Score (CRPSS) of the forecast model compared to a reference forecast of climatology.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true"></a>skill &lt;-<span class="st"> </span><span class="kw">c4h_verify</span>(<span class="dt">exp =</span> cal_hcst<span class="op">$</span>exp,   <span class="co"># the experimental data (downscaled hindcast data)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true"></a>                    <span class="dt">obs =</span> cal_hcst<span class="op">$</span>obs,   <span class="co"># the observational data (downscaled hindcast data)</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true"></a>                    <span class="dt">metrics =</span> <span class="kw">c</span>(<span class="st">&quot;CRPSS&quot;</span>)) <span class="co"># the desired metrics to calculate</span></span></code></pre></div>
+<p><code>c4h_verify()</code> returns a list of lists, where each element of the outer list corresponds to a metric, and each element of the inner list contains both the values of the metric, its significance, and in some cases additional information such as the upper and lower confidence intervals.</p>
+<p>For example, <code>skill</code> contains only one element, <code>skill$CRPSS</code>, which is a list containing the values of CRPSS in <code>skill$CRPSS$crpss</code> and the significance of the CRPSS values in <code>skill$CRPSS$sign</code>. We can plot the skill of the forecast model using <code>c4h_plotskill()</code>. This differs from <code>c4h_plot()</code> in that it is specifically designed to plot skill scores, and can add a layer to the plot to indicate the significance of the skill values.</p>
+<p>We can also explore the significance of the skill values by adding a layer to the plot using the <code>sign</code> parameter.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true"></a><span class="kw">c4h_plotskill</span>(skill<span class="op">$</span>CRPSS<span class="op">$</span>crpss, <span class="dt">sign =</span> skill<span class="op">$</span>CRPSS<span class="op">$</span>sign)</span></code></pre></div>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: in this case, there are no significant values! Don’t panic. This is because we only loaded three years of data to compare the hindcast and reanalysis, which is not enough to produce any significant result.</p>
+</blockquote>
+</div>
+<div id="masking-data" class="section level3">
+<h3>Masking data</h3>
+<p><code>c4h_index()</code> allows the user to apply threshold-based indices to the data. For example, we can apply a mask to the forecast data to identify only grid cells that exceed a certain temperature threshold, which may be relevant for health impact studies (e.g. where certain vectors are only active above a certain temperature threshold). The user can specify:</p>
+<ul>
+<li><p><code>data</code>: the data to which the index will be applied.</p></li>
+<li><p><code>return_mask</code>: whether to return a 0-1 mask of where the threshold is exceeded, or to return the original data with values that do not exceed the threshold masked to NA.</p></li>
+<li><p><code>lower_threshold</code>: the lower threshold to apply to the data. Values below this threshold will be masked.</p></li>
+<li><p><code>upper_threshold</code>: the upper threshold to apply to the data. Values above this threshold will be masked.</p></li>
+<li><p><code>closed</code>: whether the interval should be open or closed (i.e. if the threshold limits should be included in the valid interval or not).</p></li>
+</ul>
+<p>For example, we can apply <code>c4h_index()</code> to the downscaled forecast data to identify only grid cells where the temperature exceeds 20ºC, and then we can plot this masked dataset.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true"></a>mask &lt;-<span class="st"> </span><span class="kw">c4h_index</span>(<span class="dt">data =</span> cal<span class="op">$</span>exp,</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true"></a>                  <span class="dt">return_mask =</span> <span class="ot">FALSE</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true"></a>                  <span class="dt">lower_threshold =</span> <span class="dv">20</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true"></a><span class="kw">c4h_plot</span>(mask, <span class="dt">ensemble =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
+</div>
+<div id="aggregating-data-temporally" class="section level3">
+<h3>Aggregating data temporally</h3>
+<p><code>c4h_time()</code> allows the user to aggregate their climate data to different temporal resolutions. For example, the station data included within <strong>clim4health</strong> contains daily data, but perhaps the user would like to use weekly data instead, to align with health data recorded by epiweek.</p>
+<p>The user must specify:</p>
+<ul>
+<li><p><code>data</code>: the data to which the temporal aggregation will be applied.</p></li>
+<li><p><code>time_aggregation</code>: the type of transformation to be applied, e.g. <code>&quot;weekly&quot;</code>.</p></li>
+<li><p><code>dim_aggregation</code>: the dimension across which the temporal aggregation will be applied, e.g. <code>&quot;sdate&quot;</code> or <code>&quot;time&quot;</code>.</p></li>
+<li><p><code>fun</code>: the function to apply to the data for the temporal aggregation, e.g. <code>&quot;mean&quot;</code> or <code>&quot;max&quot;</code>.</p></li>
+<li><p><code>week_start</code>: if <code>time_aggregation</code> is <code>&quot;weekly&quot;</code>, the day on which the week starts, e.g. <code>&quot;Monday&quot;</code>.</p></li>
+</ul>
+<p>Let’s load some daily station data to demonstrate this function.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true"></a>station_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/stations/&quot;</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true"></a>                            <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true"></a>station_data &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(station_path, <span class="dt">variable =</span> <span class="st">&quot;temp_mean&quot;</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true"></a>                         <span class="dt">ext =</span> <span class="st">&quot;csv&quot;</span>)</span></code></pre></div>
+<p>Since we have not specified any desired dates in our <code>c4h_load()</code> function, all available data from the csv file has been loaded into the <code>time</code> dimension, and the <code>sdate</code> dimension has length 1.</p>
+<p>We can use <code>c4h_time()</code> to aggregate the data to obtain weekly mean daily-mean temperatures, by applying the mean function across the <code>time</code> dimension.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true"></a>weekly_data &lt;-<span class="st"> </span><span class="kw">c4h_time</span>(<span class="dt">data =</span> station_data,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true"></a>                        <span class="dt">time_aggregation =</span> <span class="st">&quot;weekly&quot;</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true"></a>                        <span class="dt">dim_aggregation =</span> <span class="st">&quot;time&quot;</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true"></a>                        <span class="dt">fun =</span> <span class="st">&quot;mean&quot;</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true"></a>                        <span class="dt">week_start =</span> <span class="st">&quot;Monday&quot;</span>)</span></code></pre></div>
+<p>If we wanted to obtain a climatology, we could load the data with years in the <code>sdate</code> dimension, and then apply <code>c4h_time()</code> to calculate the mean across the <code>sdate</code> dimension.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true"></a>station_data &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(station_path, <span class="dt">variable =</span> <span class="st">&quot;temp_mean&quot;</span>,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true"></a>                         <span class="dt">ext =</span> <span class="st">&quot;csv&quot;</span>, <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>, <span class="dt">month =</span> <span class="dv">1</span>, <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">12</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true"></a><span class="kw">print</span>(station_data<span class="op">$</span>dims)</span></code></pre></div>
+<p><code>station_data</code> now contains the <code>sdate</code> dimension with length 93, which corresponds to the 93 start dates specified (year = 3 x month = 1 x day = 31), and <code>time</code> dimension with length 12, which corresponds to the 12 leadtime months specified. We can apply <code>c4h_time()</code> to calculate the mean across the <code>sdate</code> dimension to obtain a climatology (one value for each month).</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true"></a>yearly_stat &lt;-<span class="st"> </span><span class="kw">c4h_time</span>(<span class="dt">data =</span> station_data,</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true"></a>                        <span class="dt">time_aggregation =</span> <span class="st">&quot;yearly&quot;</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true"></a>                        <span class="dt">dim_aggregation =</span> <span class="st">&quot;sdate&quot;</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true"></a>                        <span class="dt">fun =</span> <span class="st">&quot;mean&quot;</span>)</span></code></pre></div>
+</div>
+<div id="collapsing-data-across-a-dimension" class="section level3">
+<h3>Collapsing data across a dimension</h3>
+<p>Climate data is generally multi-dimensional, and sometimes it can be useful to collapse the data across one or more dimensions to obtain a single value. For example, we may want to calculate the ensemble median or mean across all ensemble members, or the mean value across years (using the <code>sdate</code> dimension). We can use <code>c4h_collapse()</code> to do this.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true"></a>climatology &lt;-<span class="st"> </span><span class="kw">c4h_collapse</span>(<span class="dt">data =</span> yearly_stat,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true"></a>                            <span class="dt">dim =</span> <span class="st">&quot;sdate&quot;</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true"></a>                            <span class="dt">fun =</span> <span class="st">&quot;mean&quot;</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true"></a><span class="kw">print</span>(climatology<span class="op">$</span>dims)</span></code></pre></div>
+<p>We now have our climatology data, which has one value for each month.</p>
+</div>
+</div>
+<div id="outputting-the-data" class="section level2">
+<h2>3. Outputting the data</h2>
+<p>Once the data has been transformed as required, we can use <strong>clim4health</strong> functions to convert to different formats, and then save any of these.</p>
+<div id="convert-data-from-an-s2dv_cube-to-a-different-data-type" class="section level3">
+<h3>Convert data from an s2dv_cube to a different data type</h3>
+<p>Once all the desired processing has been done, you can convert the data from an s2dv_cube to a different data type using <code>c4h_convert()</code>. It takes an s2dv_cube as input, and a string containing the desired output type - SpatRaster objects (<code>&quot;terra&quot;</code>), stars (<code>&quot;stars&quot;</code>), data frames (<code>&quot;data.frame&quot;</code>), or polygon objects (<code>&quot;sf&quot;</code>). You may also choose to use the flags <code>crs</code> to identify the coordinate reference system for the output and <code>drop</code> to remove any singleton dimensions.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true"></a>csv_out &lt;-<span class="st"> </span><span class="kw">c4h_convert</span>(<span class="dt">data =</span> climatology, <span class="dt">output_format =</span> <span class="st">&quot;data.frame&quot;</span>, <span class="dt">drop =</span> <span class="ot">TRUE</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true"></a>terra_out &lt;-<span class="st"> </span><span class="kw">c4h_convert</span>(<span class="dt">data =</span> cal<span class="op">$</span>exp, <span class="dt">output_format =</span> <span class="st">&quot;terra&quot;</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true"></a>polygons_out &lt;-<span class="st"> </span><span class="kw">c4h_convert</span>(<span class="dt">data =</span> cal<span class="op">$</span>exp, <span class="dt">output_format =</span> <span class="st">&quot;sf&quot;</span>)</span></code></pre></div>
+</div>
+<div id="save-the-data" class="section level3">
+<h3>Save the data</h3>
+<p>Finally, you can save the data using <code>c4h_save()</code>. This function allows you to save the processed data in a variety of formats, determined by the requested file extension. Valid file extensions include <code>&quot;nc&quot;</code>, <code>&quot;tif&quot;</code>, <code>&quot;csv&quot;</code>, <code>&quot;gpkg&quot;</code>, and <code>&quot;shp&quot;</code>, depending on whether the data to be saved is gridded, areal, or point data.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true"></a><span class="kw">c4h_save</span>(climatology, <span class="dt">path =</span> <span class="st">&quot;path_to_file.csv&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>📝 <strong>NOTE</strong>: We recommend using <code>c4h_save()</code> at the end of your analysis, when the data is in its final format. If you think you will want to apply further <strong>clim4health</strong> functions later, we recommend saving an intermediate file using <code>saveRDS()</code> and loading it later using <code>readRDS()</code>.</p>
+</blockquote>
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
