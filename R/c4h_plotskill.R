@@ -43,7 +43,7 @@
 #' hcst <- c4h_load(
 #'   system.file("extdata", "hindcast", package = "clim4health"),
 #'   variable = "t2m",
-#'   year = 2010:2012,
+#'   year = 2010:2013,
 #'   month = 1,
 #'   leadtime_month = 1:3,
 #'   ext = "nc"
@@ -53,7 +53,7 @@
 #' obs <- c4h_load(
 #'   system.file("extdata", "reanalysis", package = "clim4health"),
 #'   variable = "t2m",
-#'   year = 2010:2012,
+#'   year = 2010:2013,
 #'   month = 1,
 #'   leadtime_month = 1:3,
 #'   bbox = c(max(lats), min(lons), min(lats), max(lons)),
@@ -61,23 +61,33 @@
 #' )
 #'
 #' # Example with gridded data
-#' dwn <- c4h_downscale(
-#'   "Interpolation",
-#'   exp = hcst,
-#'   obs = obs,
-#'   method_remap = "bilinear",
-#'   target_grid = system.file(
-#'     "extdata",
-#'     "reanalysis/t2m_201001.nc",
-#'     package = "clim4health"
-#'   )
-#' )
-#' hcst_dwn <- dwn$exp
-#' skill_grid <- c4h_verify(exp = hcst_dwn, obs = obs, metrics = "BSS")
-#' c4h_plotskill(skill_grid$BSS10$bss, skill_grid$BSS10$sign)
-#' # Make some artificial significance for testing
-#' skill_grid$BSS10$sign$data[,,,,, 3:8, 15:25] <- TRUE
-#' c4h_plotskill(skill = skill_grid$BSS10$bss, sign = skill_grid$BSS10$sign)
+#' if (nzchar(Sys.which("cdo"))) {
+#'   hcst_dwn <- c4h_downscale(
+#'     "Interpolation",
+#'     exp = hcst,
+#'     method_remap = "bilinear",
+#'     target_grid = system.file(
+#'       "extdata",
+#'       "reanalysis/t2m_201001.nc",
+#'       package = "clim4health"
+#'     )
+#'   )$exp
+#'   obs_dwn <- c4h_downscale(
+#'     "Interpolation",
+#'     exp = obs,
+#'     method_remap = "bilinear",
+#'     target_grid = system.file(
+#'       "extdata",
+#'       "reanalysis/t2m_201001.nc",
+#'       package = "clim4health"
+#'     )
+#'   )$exp
+#'   skill_grid <- c4h_verify(exp = hcst_dwn, obs = obs_dwn, metrics = "BSS")
+#'   c4h_plotskill(skill_grid$BSS10$bss, skill_grid$BSS10$sign)
+#'   # Make some artificial significance for testing
+#'   skill_grid$BSS10$sign$data[,,,,, 3:8, 15:25] <- TRUE
+#'   c4h_plotskill(skill = skill_grid$BSS10$bss, sign = skill_grid$BSS10$sign)
+#' }
 #'
 #' # Example with polygon data
 #' areas <- sf::read_sf(system.file("extdata", "areas", "munip_vallecauca.gpkg",
@@ -99,12 +109,11 @@
 #' skill_area$CRPSS$sign$data[1, 1, 1, 1:3, 1, sample(1:42, 10)] <- TRUE
 #' c4h_plotskill(skill = skill_area$CRPSS$crpss, sign = skill_area$CRPSS$sign)
 #'
-#' # Example with station data
 #' point_locs <- clim4health::c4h_load(system.file("extdata",
 #'                                                "stations",
 #'                                                package = "clim4health"),
 #'                                     ext = "csv",
-#'                                     year = 2010:2012,
+#'                                     year = 2010:2013,
 #'                                     month = 1,
 #'                                     leadtime_month = 1:3,
 #'                                     variable = "temp_mean")
@@ -114,18 +123,20 @@
 #'                        time_aggregation = "monthly",
 #'                        dim_aggregation = "sdate",
 #'                        fun = "mean")
-#' dwn <- c4h_downscale("Interpolation", exp = hcst,
-#'                      points = points, method_point_interp = "bilinear")
-#' hcst_dwn <- dwn$exp
-#' skill_point <- c4h_verify(exp = hcst_dwn,
-#'                           obs = point_locs,
-#'                           metrics = "BSS")
-#' c4h_plotskill(skill = skill_point$BSS10$bss, boundaries = areas)
-#' # Make some artificial significance for testing
-#' skill_point$BSS10$sign$data[1, 1, 1, 1:3, 1, 4:6] <- TRUE
-#' c4h_plotskill(skill = skill_point$BSS10$bss,
-#'               sign = skill_point$BSS10$sign,
-#'               boundaries = areas)
+#' if (nzchar(Sys.which("cdo"))) {
+#'   dwn <- c4h_downscale("Interpolation", exp = hcst,
+#'                        points = points, method_point_interp = "bilinear")
+#'   hcst_dwn <- dwn$exp
+#'   skill_point <- c4h_verify(exp = hcst_dwn,
+#'                             obs = point_locs,
+#'                             metrics = "BSS")
+#'   c4h_plotskill(skill = skill_point$BSS10$bss, boundaries = areas)
+#'   # Make some artificial significance for testing
+#'   skill_point$BSS10$sign$data[1, 1, 1, 1:3, 1, 4:6] <- TRUE
+#'   c4h_plotskill(skill = skill_point$BSS10$bss,
+#'                 sign = skill_point$BSS10$sign,
+#'                 boundaries = areas)
+#' }
 #' }
 
 c4h_plotskill <- function(
@@ -380,7 +391,8 @@ c4h_plotskill <- function(
   plot_skill[[varname]] <- cut(
     plot_skill[[varname]],
     breaks = c(-Inf, seq(0, 1, by = 0.2)),
-    labels = paste0("<", seq(0, 1, by = 0.2))
+    labels = c("< 0", paste0(seq(0, 0.8, by = 0.2), " - ",
+                             seq(0.2, 1, by = 0.2)))
   )
   plot_skill[[varname]] <- factor(
     plot_skill[[varname]],
@@ -438,7 +450,8 @@ c4h_plotskill <- function(
             pattern_alpha = 0.9,
             pattern_spacing = 0.03,
             lwd = 0,
-            fill = NA
+            fill = NA,
+            colour = NA
           ) +
           ggpattern::scale_pattern_manual(
             name = "",

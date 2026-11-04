@@ -1,6 +1,6 @@
 Package: clim4health
 Title: Post-Processing of Climate Data for Health Applications
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("Emily", "Ball", , "emily.ball@bsc.es", role = c("aut"),
            comment = c(ORCID = "0000-0002-3002-4068")),
@@ -8,12 +8,12 @@ Authors@R: c(
            comment = c(ORCID = "0000-0003-0470-0760")),
     person("Alba", "Llabrés", role = c("aut"),
            comment = c(ORCID = "0000-0003-2144-675X")),
-    person("Raul", "Capellan", role = "aut"),
+    person("Raul", "Capellan", role = "ctb"),
     person("Rebeca", "Nunes", role = "aut",
            comment = c(ORCID = "0009-0009-8738-0985")),
     person("Daniela", "Lührsen", role = "aut",
            comment = c(ORCID = "0009-0002-6340-5964")),
-    person("Anna B.", "Kawiecki", role = "aut",
+    person("Anna B.", "Kawiecki", role = "ctb",
            comment = c(ORCID = "0000-0002-0499-2612")),
     person("Rachel", "Lowe", role = c("aut"),
            comment = c(ORCID = "0000-0003-3939-7343"))
@@ -23,15 +23,14 @@ Description: Obtain, transform and export climate data including reanalyses,
     in epidemiological analyses. It is organised in three sequential blocks,
     input (download and load data), transform (downscaling, verification,
     spatiotemporal aggregation and threshold-based indicators) and output
-    (visualising and exporting data). Downscaling methods include those
-    described in Duzenli et al. (2026) <doi:10.1038/s41598-026-45067-2>
-    and verification methods are based on those in Manubens et al. (2018) 
-    <doi:10.1016/j.envsoft.2018.01.018>.
+    (visualising and exporting data). The  methods included in the package
+    are described in Ball et al. (2026) <doi:10.12688/wellcomeopenres.27413.1>.
 License: AGPL (>= 3)
 URL: https://gitlab.earth.bsc.es/ghr/clim4health,
         https://bsc-es.github.io/GHRtools/docs/clim4health/clim4health
-BugReports: https://gitlab.earth.bsc.es/ghr/clim4health/-/issues
+BugReports: https://gitlab.earth.bsc.es/ghr/clim4health/-/work_items
 Encoding: UTF-8
+Depends: R (>= 4.1.0)
 Imports: CSTools, ecmwfr, ggplot2, GHRexplore, lubridate, s2dv, sf,
         stars, terra, data.table, units, CSDownscale, ncdf4, ggpattern,
         startR, rlang
@@ -41,18 +40,17 @@ VignetteBuilder: knitr
 SystemRequirements: CDO (Climate Data Operators,
         https://code.mpimet.mpg.de/projects/cdo), NCO (NetCDF
         Operators, https://nco.sourceforge.net/)
-Config/roxygen2/version: 8.0.0
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: no
-Packaged: 2026-06-25 12:27:01 UTC; cmilagar
+Packaged: 2026-11-04 14:13:39 UTC; cmilagar
 Author: Emily Ball [aut] (ORCID: <https://orcid.org/0000-0002-3002-4068>),
   Carles Milà [aut, cre] (ORCID: <https://orcid.org/0000-0003-0470-0760>),
   Alba Llabrés [aut] (ORCID: <https://orcid.org/0000-0003-2144-675X>),
-  Raul Capellan [aut],
+  Raul Capellan [ctb],
   Rebeca Nunes [aut] (ORCID: <https://orcid.org/0009-0009-8738-0985>),
   Daniela Lührsen [aut] (ORCID: <https://orcid.org/0009-0002-6340-5964>),
-  Anna B. Kawiecki [aut] (ORCID: <https://orcid.org/0000-0002-0499-2612>),
+  Anna B. Kawiecki [ctb] (ORCID: <https://orcid.org/0000-0002-0499-2612>),
   Rachel Lowe [aut] (ORCID: <https://orcid.org/0000-0003-3939-7343>)
 Maintainer: Carles Milà <carles.milagarcia@bsc.es>
 Repository: CRAN
-Date/Publication: 2026-06-30 20:00:11 UTC
+Date/Publication: 2026-11-04 15:00:02 UTC

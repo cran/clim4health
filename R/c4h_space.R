@@ -27,7 +27,7 @@
 #'
 #' # Forecast
 #' fcst_path <- system.file("extdata", "forecast", package = "clim4health")
-#' fcst <- c4h_load(fcst_path, variable = "t2m", ext = 'nc')
+#' fcst <- c4h_load(fcst_path, variable = "t2m", ext = 'nc', leadtime_month = 1)
 #'
 #' # Spatial aggregation
 #' fcst_aggr <- c4h_space(fcst, munip)
@@ -50,19 +50,16 @@ c4h_space <- function(
     stop("'areas_id' not found in the 'areas' object.")
   }
 
+  if (data$coords$latitude[1] <
+        data$coords$latitude[length(data$coords$latitude)]) {
+    # if latitude is stored south to north, reverse it
+    data <- .reverse_latitudes(data)
+  }
+
   # read metadata
   coords <- data$coords
   lat <- coords$latitude
   lon <- coords$longitude
-
-  if (lat[1] > lat[length(lat)]) {
-    # if latitude is stored north to south, reverse it
-    lat <- rev(lat)
-    lat_dim <- which(names(dim(data$data)) == "latitude")
-    idx <- lapply(dim(data$data), seq_len)
-    idx[[lat_dim]] <- rev(idx[[lat_dim]])
-    data$data <- do.call(`[`, c(list(data$data), idx, drop = FALSE))
-  }
 
   # transform array to raster stack
   out <- NULL
@@ -85,7 +82,7 @@ c4h_space <- function(
   idx_lon <- which(dim_names == "longitude")
   spatial_dims <- c(idx_lat, idx_lon)
   non_spatial_dims <- seq_along(dims)[-spatial_dims]
-  names(non_spatial_dims) <- names(seq_along(dims)[-spatial_dims])
+  names(non_spatial_dims) <- names(dims[-spatial_dims])
 
   # create a grid of indices for the non-spatial dimensions
   index_grid <- expand.grid(

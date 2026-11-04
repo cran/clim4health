@@ -480,14 +480,16 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true"></a>fcst_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(fcst_path, <span class="st">&quot;/&quot;</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true"></a><span class="co"># Load the forecast data</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true"></a>forecast &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(fcst_path,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true"></a>                     <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true"></a>                     <span class="dt">year =</span> <span class="dv">2025</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true"></a>                     <span class="dt">month =</span> <span class="dv">1</span>,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true"></a>                     <span class="dt">leadtime_month =</span> <span class="st">&quot;all&quot;</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true"></a>                     <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true"></a>forecast &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(forecast, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span></code></pre></div>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true"></a>forecast &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true"></a>  fcst_path,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true"></a>  <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true"></a>  <span class="dt">year =</span> <span class="dv">2025</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true"></a>  <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true"></a>  <span class="dt">leadtime_month =</span> <span class="st">&quot;all&quot;</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true"></a>  <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true"></a>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true"></a>forecast &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(forecast, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span></code></pre></div>
 </div>
 <div id="the-hindcast-data-is-stored-with-dimensions" class="section level4">
 <h4>The hindcast data is stored with dimensions</h4>
@@ -501,14 +503,16 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true"></a>hindcast_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(hindcast_path, <span class="st">&quot;/&quot;</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true"></a><span class="co"># Load the hindcast data</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true"></a>hindcast &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(hindcast_path,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true"></a>                     <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true"></a>                     <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true"></a>                     <span class="dt">month =</span> <span class="dv">1</span>,</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true"></a>                     <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true"></a>                     <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true"></a>hindcast &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(hindcast, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span></code></pre></div>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true"></a>hindcast &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true"></a>  hindcast_path,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true"></a>  <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true"></a>  <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2013</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true"></a>  <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true"></a>  <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true"></a>  <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true"></a>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true"></a>hindcast &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(hindcast, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span></code></pre></div>
 </div>
 <div id="the-reanalysis-data-is-stored-with-dimensions" class="section level4">
 <h4>The reanalysis data is stored with dimensions</h4>
@@ -521,14 +525,16 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true"></a>reanalysis_path &lt;-<span class="st"> </span><span class="kw">paste0</span>(reanalysis_path, <span class="st">&quot;/&quot;</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true"></a><span class="co"># Load the reanalysis data</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true"></a>reanalysis &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(reanalysis_path,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true"></a>                       <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true"></a>                       <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2012</span>,</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true"></a>                       <span class="dt">month =</span> <span class="dv">1</span>,</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true"></a>                       <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true"></a>                       <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true"></a>reanalysis &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(reanalysis, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span></code></pre></div>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true"></a>reanalysis &lt;-<span class="st"> </span><span class="kw">c4h_load</span>(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true"></a>  reanalysis_path,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true"></a>  <span class="dt">variable =</span> <span class="st">&quot;t2m&quot;</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true"></a>  <span class="dt">year =</span> <span class="dv">2010</span><span class="op">:</span><span class="dv">2013</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true"></a>  <span class="dt">month =</span> <span class="dv">1</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true"></a>  <span class="dt">leadtime_month =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true"></a>  <span class="dt">ext =</span> <span class="st">&quot;nc&quot;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true"></a>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true"></a>reanalysis &lt;-<span class="st"> </span><span class="kw">c4h_convert_units</span>(reanalysis, <span class="dt">to =</span> <span class="st">&quot;celsius&quot;</span>)</span></code></pre></div>
 </div>
 </div>
 <div id="exploring-the-loaded-data" class="section level3">
@@ -543,14 +549,50 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 </ol>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print forecast class&quot;</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a><span class="kw">class</span>(forecast)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print dimensions of the stored data&quot;</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a><span class="kw">dim</span>(forecast<span class="op">$</span>data)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print the names of the list elements in forecast&quot;</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true"></a><span class="kw">names</span>(forecast)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print a summary of the data stored in forecast&quot;</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true"></a><span class="kw">summary</span>(forecast<span class="op">$</span>data)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print extended information about the list elements in forecast&quot;</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true"></a><span class="kw">str</span>(forecast)</span></code></pre></div>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;s2dv_cube&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print dimensions of the stored data&quot;</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true"></a><span class="kw">dim</span>(forecast<span class="op">$</span>data)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true"></a><span class="co">#&gt;   dataset       var     sdate      time  ensemble  latitude longitude </span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true"></a><span class="co">#&gt;         1         1         1         3        51         5         5</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print the names of the list elements in forecast&quot;</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true"></a><span class="kw">names</span>(forecast)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;data&quot;   &quot;dims&quot;   &quot;coords&quot; &quot;attrs&quot;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print a summary of the data stored in forecast&quot;</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true"></a><span class="kw">summary</span>(forecast<span class="op">$</span>data)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true"></a><span class="co">#&gt;   14.35   17.47   22.13   21.38   25.50   27.31</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true"></a><span class="kw">message</span>(<span class="st">&quot;print extended information about the list elements in forecast&quot;</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true"></a><span class="kw">str</span>(forecast)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true"></a><span class="co">#&gt; List of 4</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true"></a><span class="co">#&gt;  $ data  : num [1, 1, 1, 1:3, 1:51, 1:5, 1:5] 26.2 26.6 26.8 26.1 26.5 ...</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true"></a><span class="co">#&gt;  $ dims  : Named int [1:7] 1 1 1 3 51 5 5</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true"></a><span class="co">#&gt;   ..- attr(*, &quot;names&quot;)= chr [1:7] &quot;dataset&quot; &quot;var&quot; &quot;sdate&quot; &quot;time&quot; ...</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true"></a><span class="co">#&gt;  $ coords:List of 7</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true"></a><span class="co">#&gt;   ..$ dataset  : num 1</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true"></a><span class="co">#&gt;   .. ..- attr(*, &quot;indices&quot;)= logi FALSE</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true"></a><span class="co">#&gt;   ..$ var      : chr &quot;t2m&quot;</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true"></a><span class="co">#&gt;   .. ..- attr(*, &quot;indices&quot;)= logi FALSE</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true"></a><span class="co">#&gt;   ..$ sdate    : int 1</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true"></a><span class="co">#&gt;   .. ..- attr(*, &quot;indices&quot;)= logi FALSE</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true"></a><span class="co">#&gt;   ..$ time     : num [1:3] 1 2 3</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true"></a><span class="co">#&gt;   .. ..- attr(*, &quot;indices&quot;)= logi FALSE</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true"></a><span class="co">#&gt;   ..$ ensemble : num [1:51] 0 1 2 3 4 5 6 7 8 9 ...</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true"></a><span class="co">#&gt;   .. ..- attr(*, &quot;indices&quot;)= logi FALSE</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true"></a><span class="co">#&gt;   ..$ latitude : num [1:5] 5.5 4.5 3.5 2.5 1.5</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true"></a><span class="co">#&gt;   .. ..- attr(*, &quot;indices&quot;)= logi FALSE</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true"></a><span class="co">#&gt;   ..$ longitude: num [1:5] -78.5 -77.5 -76.5 -75.5 -74.5</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true"></a><span class="co">#&gt;   .. ..- attr(*, &quot;indices&quot;)= logi FALSE</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true"></a><span class="co">#&gt;  $ attrs :List of 3</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true"></a><span class="co">#&gt;   ..$ Dates       : POSIXct[1:3], format: &quot;2025-01-01&quot; &quot;2025-02-01&quot; ...</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true"></a><span class="co">#&gt;   ..$ Variable    :List of 2</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true"></a><span class="co">#&gt;   .. ..$ varName : chr &quot;t2m&quot;</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true"></a><span class="co">#&gt;   .. ..$ metadata:List of 3</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true"></a><span class="co">#&gt;   .. .. ..$ variable    : chr &quot;t2m&quot;</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true"></a><span class="co">#&gt;   .. .. ..$ units       : Named chr &quot;celsius&quot;</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true"></a><span class="co">#&gt;   .. .. .. ..- attr(*, &quot;names&quot;)= chr &quot;t2m&quot;</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true"></a><span class="co">#&gt;   .. .. ..$ source_files: chr &quot;/tmp/Rtmp1sdGo5/Rinst3e82a53ff83a/clim4health/extdata/forecast///t2m_202501.nc&quot;</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true"></a><span class="co">#&gt;   ..$ source_files: chr &quot;/tmp/Rtmp1sdGo5/Rinst3e82a53ff83a/clim4health/extdata/forecast///t2m_202501.nc&quot;</span></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true"></a><span class="co">#&gt;  - attr(*, &quot;class&quot;)= chr &quot;s2dv_cube&quot;</span></span></code></pre></div>
 </div>
 <div id="data-dimensions-in-clim4health" class="section level3">
 <h3>Data dimensions in clim4health</h3>
@@ -573,19 +615,47 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 </blockquote>
 <p>To better understand how dates are handled in <strong>clim4health</strong>, take a look at the <em>attributes</em> of the <code>s2dv_cube</code>. For example, all <code>s2dv_cubes</code> loaded via <strong>clim4health</strong> will contain a <code>Dates</code> attribute.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a><span class="kw">print</span>(forecast<span class="op">$</span>attrs<span class="op">$</span>Dates)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a><span class="kw">print</span>(<span class="kw">dim</span>(forecast<span class="op">$</span>attrs<span class="op">$</span>Dates))</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true"></a><span class="kw">print</span>(forecast<span class="op">$</span>attrs<span class="op">$</span>Dates[, <span class="dv">1</span>]) <span class="co"># to obtain the forecast start dates</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true"></a><span class="kw">print</span>(forecast<span class="op">$</span>coords<span class="op">$</span>sdate) <span class="co"># start dates are also stored as a coordinate</span></span></code></pre></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;2025-01-01 UTC&quot; &quot;2025-02-01 UTC&quot; &quot;2025-03-01 UTC&quot;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true"></a><span class="kw">print</span>(<span class="kw">dim</span>(forecast<span class="op">$</span>attrs<span class="op">$</span>Dates))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true"></a><span class="co">#&gt; sdate  time </span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true"></a><span class="co">#&gt;     1     3</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true"></a><span class="kw">print</span>(forecast<span class="op">$</span>attrs<span class="op">$</span>Dates[, <span class="dv">1</span>]) <span class="co"># to obtain the forecast start dates</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true"></a><span class="co">#&gt; [1] &quot;2025-01-01 UTC&quot;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true"></a><span class="kw">print</span>(forecast<span class="op">$</span>coords<span class="op">$</span>sdate) <span class="co"># start dates are also stored as a coordinate</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true"></a><span class="co">#&gt; [1] 1</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true"></a><span class="co">#&gt; attr(,&quot;indices&quot;)</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true"></a><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
 <p>We can plot the <code>s2dv_cube</code> objects using the function <code>c4h_plot</code>. The plotting function will search the available dimensions in the data cube and plot maps for each of them. This is problematic for the forecast object, which has three time points and 51 ensemble members, which would mean a total of 153 maps! We can do several things, first, simply select the time points and ensemble members we are interested in:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a><span class="kw">c4h_plot</span>(forecast, <span class="dt">time =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>, <span class="dt">ensemble =</span> <span class="dv">1</span><span class="op">:</span><span class="dv">3</span>)</span></code></pre></div>
+<p><img src="data:image/png;base64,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" alt style="display: block; margin: auto;" /></p>
 </div>
 </div>
 <div id="exploring-the-s2dv_cube-structure" class="section level2">
 <h2>Exploring the s2dv_cube structure</h2>
 <p>We have discussed the dimensions of clim4health <code>s2dv_cube</code> objects, but many different <em>attributes</em> are stored within the <code>s2dv_cube</code> which can be useful. Let’s take a general look at what information is stored in an <code>s2dv_cube</code>.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="kw">print</span>(forecast)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="kw">print</span>(forecast)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true"></a><span class="co">#&gt; &#39;s2dv_cube&#39;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true"></a><span class="co">#&gt; Data          [ 26.2376953125, 26.564111328125, 26.79677734375, 26.1478515625, 26.545556640625, 26.7796875, 26.10439453125, 26.230859375 ... ] </span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true"></a><span class="co">#&gt; Dimensions    ( dataset = 1, var = 1, sdate = 1, time = 3, ensemble = 51, latitude = 5, longitude = 5 ) </span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true"></a><span class="co">#&gt; Coordinates  </span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true"></a><span class="co">#&gt;  * dataset : 1 </span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true"></a><span class="co">#&gt;  * var : t2m </span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true"></a><span class="co">#&gt;  * sdate : 1 </span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true"></a><span class="co">#&gt;  * time : 1, 2, 3 </span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true"></a><span class="co">#&gt;  * ensemble : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50 </span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true"></a><span class="co">#&gt;  * latitude : 5.5, 4.5, 3.5, 2.5, 1.5 </span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true"></a><span class="co">#&gt;  * longitude : -78.5, -77.5, -76.5, -75.5, -74.5 </span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true"></a><span class="co">#&gt; Attributes   </span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true"></a><span class="co">#&gt;    Dates  : 2025-01-01 2025-02-01 2025-03-01 </span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true"></a><span class="co">#&gt;    varName  : t2m </span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true"></a><span class="co">#&gt;    metadata :  </span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true"></a><span class="co">#&gt;       variable </span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true"></a><span class="co">#&gt;       units </span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true"></a><span class="co">#&gt;         other : names </span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true"></a><span class="co">#&gt;       source_files </span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true"></a><span class="co">#&gt;    source_files  : /tmp/Rtmp1sdGo5/Rinst3e82a53ff83a/clim4health/extdata/forecast///t2m_202501.nc</span></span></code></pre></div>
 <pre lang="markdown">
 forecast$
 │
@@ -627,7 +697,14 @@ forecast$
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a>csv_path &lt;-<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;extdata/stations/&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;clim4health&quot;</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a>data_in &lt;-<span class="st"> </span><span class="kw">read.csv</span>(<span class="kw">paste0</span>(csv_path, <span class="st">&quot;/temp_vallecauca.csv&quot;</span>))</span></code></pre></div>
 <p>Take a look at the structure of the data to understand how it is stored and what information is available.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a><span class="kw">print</span>(<span class="kw">head</span>(data_in))</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a><span class="kw">print</span>(<span class="kw">head</span>(data_in))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true"></a><span class="co">#&gt;   station_code      lat      lon       date temp_mean temp_min temp_max</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true"></a><span class="co">#&gt; 1     26055100 3.416056 -76.6515 2010-01-01  16.62500     13.4     23.4</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true"></a><span class="co">#&gt; 2     26055100 3.416056 -76.6515 2010-01-02  17.26667     13.1     22.6</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true"></a><span class="co">#&gt; 3     26055100 3.416056 -76.6515 2010-01-03  16.48750     12.8     20.9</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true"></a><span class="co">#&gt; 4     26055100 3.416056 -76.6515 2010-01-04  16.99167     13.7     21.9</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true"></a><span class="co">#&gt; 5     26055100 3.416056 -76.6515 2010-01-05  16.61667     12.7     22.3</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true"></a><span class="co">#&gt; 6     26055100 3.416056 -76.6515 2010-01-06  16.33750     13.0     20.2</span></span></code></pre></div>
 <p>We see that this data contains columns called <code>station_code</code>, <code>lat</code>, <code>lon</code>, <code>date</code>, <code>temp_mean</code>, <code>temp_min</code>, and <code>temp_max</code>.</p>
 <blockquote>
 <p>💡 <strong>Tip</strong>: At this point, you could also filter your data by requirements such as relevant dates, latitudes, longitudes, and variables.</p>
@@ -657,29 +734,37 @@ forecast$
 <span id="cb11-19"><a href="#cb11-19" aria-hidden="true"></a>var &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="st">&quot;temp_mean&quot;</span>, <span class="st">&quot;temp_min&quot;</span>, <span class="st">&quot;temp_max&quot;</span>)</span></code></pre></div>
 <p>Now, we need to match the values in the data frame to the coordinates we have just extracted, and reshape the data into a multi-dimensional array with the correct dimensions.</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true"></a><span class="co"># create an empty array with the correct dimensions</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true"></a>data_array &lt;-<span class="st"> </span><span class="kw">array</span>(<span class="ot">NA</span>, <span class="dt">dim =</span> <span class="kw">c</span>(<span class="dt">dataset =</span> <span class="dv">1</span>,</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true"></a>                                <span class="dt">var =</span> <span class="kw">length</span>(var),</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true"></a>                                <span class="dt">sdate =</span> <span class="dv">1</span>,</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true"></a>                                <span class="dt">time =</span> <span class="kw">length</span>(dates),</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true"></a>                                <span class="dt">ensemble =</span> <span class="kw">length</span>(ensemble),</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true"></a>                                <span class="dt">location =</span> <span class="kw">length</span>(locations)))</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true"></a></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true"></a><span class="co"># fill the array with the values from the data frame, matching the coordinates</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="kw">seq_along</span>(var)) {</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true"></a>  var_name &lt;-<span class="st"> </span>var[i]</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="kw">seq_along</span>(locations)) {</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true"></a>    location_name &lt;-<span class="st"> </span>locations[j]</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true"></a>    <span class="cf">for</span> (k <span class="cf">in</span> <span class="kw">seq_along</span>(dates)) {</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true"></a>      date_value &lt;-<span class="st"> </span>dates[k]</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true"></a>      value &lt;-<span class="st"> </span>data_in[locations_long <span class="op">==</span><span class="st"> </span>location_name <span class="op">&amp;</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true"></a><span class="st">                       </span>dates_long <span class="op">==</span><span class="st"> </span>date_value, var_name]</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true"></a>      <span class="co"># only fill the array if there is a value in the data frame</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true"></a>      <span class="cf">if</span> (<span class="kw">length</span>(value) <span class="op">!=</span><span class="st"> </span><span class="dv">0</span>) {</span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true"></a>        data_array[<span class="dv">1</span>, i, <span class="dv">1</span>, k, <span class="dv">1</span>, j] &lt;-<span class="st"> </span>value</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true"></a>      }</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true"></a>    }</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true"></a>  }</span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true"></a>}</span></code></pre></div>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true"></a>data_array &lt;-<span class="st"> </span><span class="kw">array</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true"></a>  <span class="ot">NA</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true"></a>  <span class="dt">dim =</span> <span class="kw">c</span>(</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true"></a>    <span class="dt">dataset =</span> <span class="dv">1</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true"></a>    <span class="dt">var =</span> <span class="kw">length</span>(var),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true"></a>    <span class="dt">sdate =</span> <span class="dv">1</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true"></a>    <span class="dt">time =</span> <span class="kw">length</span>(dates),</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true"></a>    <span class="dt">ensemble =</span> <span class="kw">length</span>(ensemble),</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true"></a>    <span class="dt">location =</span> <span class="kw">length</span>(locations)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true"></a>  )</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true"></a>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true"></a><span class="co"># fill the array with the values from the data frame, matching the coordinates</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="kw">seq_along</span>(var)) {</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true"></a>  var_name &lt;-<span class="st"> </span>var[i]</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="kw">seq_along</span>(locations)) {</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true"></a>    location_name &lt;-<span class="st"> </span>locations[j]</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true"></a>    <span class="cf">for</span> (k <span class="cf">in</span> <span class="kw">seq_along</span>(dates)) {</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true"></a>      date_value &lt;-<span class="st"> </span>dates[k]</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true"></a>      value &lt;-<span class="st"> </span>data_in[</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true"></a>        locations_long <span class="op">==</span><span class="st"> </span>location_name <span class="op">&amp;</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true"></a><span class="st">          </span>dates_long <span class="op">==</span><span class="st"> </span>date_value,</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true"></a>        var_name</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true"></a>      ]</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true"></a>      <span class="co"># only fill the array if there is a value in the data frame</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true"></a>      <span class="cf">if</span> (<span class="kw">length</span>(value) <span class="op">!=</span><span class="st"> </span><span class="dv">0</span>) {</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true"></a>        data_array[<span class="dv">1</span>, i, <span class="dv">1</span>, k, <span class="dv">1</span>, j] &lt;-<span class="st"> </span>value</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true"></a>      }</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true"></a>    }</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true"></a>  }</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true"></a>}</span></code></pre></div>
 <blockquote>
 <p>💡 <strong>Tip</strong>: Here we loop over dimensions to explicitly show how the new array is filled, but it can be more efficiently filled in case there are more locations or dates. Similarly, we set sdate to have length 1 here, but you can also add a loop over this too.</p>
 </blockquote>
@@ -689,30 +774,38 @@ forecast$
 <p>Now that we have reshaped the data, we need to add the dimensions, coordinates, and attributes to create the full <code>s2dv_cube</code> object.</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true"></a>new_dims &lt;-<span class="st"> </span><span class="kw">dim</span>(data_array)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true"></a>new_coords &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">dataset =</span> <span class="dv">1</span>,                     <span class="co"># index</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true"></a>                   <span class="dt">var =</span> var,                       <span class="co"># variable names</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true"></a>                   <span class="dt">sdate =</span> <span class="dv">1</span>,                       <span class="co"># index</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true"></a>                   <span class="dt">time =</span> <span class="kw">seq_along</span>(dates),         <span class="co"># index</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true"></a>                   <span class="dt">ensemble =</span> ensemble,             <span class="co"># index</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true"></a>                   <span class="dt">location =</span> <span class="kw">seq_along</span>(locations)) <span class="co"># index</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true"></a>new_attrs &lt;-<span class="st"> </span><span class="kw">list</span>(</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true"></a>  <span class="dt">Dates =</span> <span class="kw">array</span>(dates, <span class="dt">dim =</span> <span class="kw">c</span>(<span class="dt">sdate =</span> <span class="dv">1</span>, <span class="dt">time =</span> <span class="kw">length</span>(dates))),</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true"></a>  <span class="dt">Variable =</span> <span class="kw">list</span>(<span class="dt">varName =</span> var,</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true"></a>                  <span class="dt">metadata =</span> <span class="kw">list</span>(<span class="dt">variable =</span> var,</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true"></a>                                  <span class="dt">units =</span> <span class="kw">c</span>(<span class="dt">temp_mean =</span> <span class="st">&quot;degrees C&quot;</span>,</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true"></a>                                            <span class="dt">temp_min =</span> <span class="st">&quot;degrees C&quot;</span>,</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true"></a>                                            <span class="dt">temp_max =</span> <span class="st">&quot;degrees C&quot;</span>),</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true"></a>                                  <span class="dt">source_files =</span> <span class="st">&quot;inst/extdata/stations/temp_vallecauca.csv&quot;</span>)),</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true"></a>  <span class="dt">source_files =</span> <span class="st">&quot;inst/extdata/stations/temp_vallecauca.csv&quot;</span>)</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true"></a></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true"></a><span class="co"># in the case of station data, we also need to add the latitude and longitude coordinates to the attributes</span></span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true"></a>new_attrs<span class="op">$</span>location &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">longitude =</span> lons,</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true"></a>                           <span class="dt">latitude =</span> lats)</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true"></a></span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true"></a><span class="co"># we also need to ensure the Dates attribute is a POSIXct object</span></span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true"></a>new_attrs<span class="op">$</span>Dates &lt;-<span class="st"> </span><span class="kw">as.POSIXct</span>(new_attrs<span class="op">$</span>Dates)</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true"></a><span class="kw">dim</span>(new_attrs<span class="op">$</span>Dates) &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="dt">sdate =</span> <span class="dv">1</span>, <span class="dt">time =</span> <span class="kw">length</span>(dates))</span></code></pre></div>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true"></a>new_coords &lt;-<span class="st"> </span><span class="kw">list</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true"></a>  <span class="dt">dataset =</span> <span class="dv">1</span>, <span class="co"># index</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true"></a>  <span class="dt">var =</span> var, <span class="co"># variable names</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true"></a>  <span class="dt">sdate =</span> <span class="dv">1</span>, <span class="co"># index</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true"></a>  <span class="dt">time =</span> <span class="kw">seq_along</span>(dates), <span class="co"># index</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true"></a>  <span class="dt">ensemble =</span> ensemble, <span class="co"># index</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true"></a>  <span class="dt">location =</span> <span class="kw">seq_along</span>(locations)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true"></a>) <span class="co"># index</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true"></a>new_attrs &lt;-<span class="st"> </span><span class="kw">list</span>(</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true"></a>  <span class="dt">Dates =</span> <span class="kw">array</span>(dates, <span class="dt">dim =</span> <span class="kw">c</span>(<span class="dt">sdate =</span> <span class="dv">1</span>, <span class="dt">time =</span> <span class="kw">length</span>(dates))),</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true"></a>  <span class="dt">Variable =</span> <span class="kw">list</span>(</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true"></a>    <span class="dt">varName =</span> var,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true"></a>    <span class="dt">metadata =</span> <span class="kw">list</span>(</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true"></a>      <span class="dt">variable =</span> var,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true"></a>      <span class="dt">units =</span> <span class="kw">c</span>(</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true"></a>        <span class="dt">temp_mean =</span> <span class="st">&quot;degrees C&quot;</span>,</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true"></a>        <span class="dt">temp_min =</span> <span class="st">&quot;degrees C&quot;</span>,</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true"></a>        <span class="dt">temp_max =</span> <span class="st">&quot;degrees C&quot;</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true"></a>      ),</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true"></a>      <span class="dt">source_files =</span> <span class="st">&quot;inst/extdata/stations/temp_vallecauca.csv&quot;</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true"></a>    )</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true"></a>  ),</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true"></a>  <span class="dt">source_files =</span> <span class="st">&quot;inst/extdata/stations/temp_vallecauca.csv&quot;</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true"></a>)</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true"></a></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true"></a><span class="co"># in the case of station data, we also need to add the latitude and longitude coordinates to the attributes</span></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true"></a>new_attrs<span class="op">$</span>location &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">longitude =</span> lons, <span class="dt">latitude =</span> lats)</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true"></a></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true"></a><span class="co"># we also need to ensure the Dates attribute is a POSIXct object</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true"></a>new_attrs<span class="op">$</span>Dates &lt;-<span class="st"> </span><span class="kw">as.POSIXct</span>(new_attrs<span class="op">$</span>Dates)</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true"></a><span class="kw">dim</span>(new_attrs<span class="op">$</span>Dates) &lt;-<span class="st"> </span><span class="kw">c</span>(<span class="dt">sdate =</span> <span class="dv">1</span>, <span class="dt">time =</span> <span class="kw">length</span>(dates))</span></code></pre></div>
 <blockquote>
 <p>💡 <strong>Warning</strong>: Converting to POSIXct objects can flatten your dates array, so make sure you double check both the values of the dates array and its dimension!</p>
 </blockquote>
@@ -721,19 +814,23 @@ forecast$
 <h3>4. Create the s2dv_cube object</h3>
 <p>Finally, we can create the <code>s2dv_cube</code> object. There are two ways to do this. The first is simply to manually create the list and set its class, and the second is to use the function <code>s2dv_cube()</code> from the package <strong>CSTools</strong>.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a><span class="co"># method 1: manually create the list and set its class</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true"></a>s2dv_cube_manual &lt;-<span class="st"> </span><span class="kw">list</span>(<span class="dt">data =</span> data_array,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a>                         <span class="dt">dims =</span> new_dims,</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true"></a>                         <span class="dt">coords =</span> new_coords,</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true"></a>                         <span class="dt">attrs =</span> new_attrs)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true"></a><span class="kw">class</span>(s2dv_cube_manual) &lt;-<span class="st"> &quot;s2dv_cube&quot;</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true"></a></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true"></a><span class="co"># method 2: use the function s2dv_cube() from CSTools</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true"></a>s2dv_cube_function &lt;-<span class="st"> </span>CSTools<span class="op">::</span><span class="kw">s2dv_cube</span>(data_array,</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true"></a>                                         <span class="dt">coords =</span> new_coords,</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true"></a>                                         <span class="dt">varName =</span> var,</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true"></a>                                         <span class="dt">metadata =</span> new_attrs<span class="op">$</span>Variable<span class="op">$</span>metadata,</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true"></a>                                         <span class="dt">Dates =</span> new_attrs<span class="op">$</span>Dates,</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true"></a>                                         <span class="dt">source_files =</span> new_attrs<span class="op">$</span>source_files)</span></code></pre></div>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true"></a>s2dv_cube_manual &lt;-<span class="st"> </span><span class="kw">list</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a>  <span class="dt">data =</span> data_array,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true"></a>  <span class="dt">dims =</span> new_dims,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true"></a>  <span class="dt">coords =</span> new_coords,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true"></a>  <span class="dt">attrs =</span> new_attrs</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true"></a>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true"></a><span class="kw">class</span>(s2dv_cube_manual) &lt;-<span class="st"> &quot;s2dv_cube&quot;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true"></a><span class="co"># method 2: use the function s2dv_cube() from CSTools</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true"></a>s2dv_cube_function &lt;-<span class="st"> </span>CSTools<span class="op">::</span><span class="kw">s2dv_cube</span>(</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true"></a>  data_array,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true"></a>  <span class="dt">coords =</span> new_coords,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true"></a>  <span class="dt">varName =</span> var,</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true"></a>  <span class="dt">metadata =</span> new_attrs<span class="op">$</span>Variable<span class="op">$</span>metadata,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true"></a>  <span class="dt">Dates =</span> new_attrs<span class="op">$</span>Dates,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true"></a>  <span class="dt">source_files =</span> new_attrs<span class="op">$</span>source_files</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true"></a>)</span></code></pre></div>
 <p>We have successfully created our own <code>s2dv_cube</code> object from a csv file, and we can now use this object with the functions in <strong>clim4health</strong>.</p>
 </div>
 </div>
